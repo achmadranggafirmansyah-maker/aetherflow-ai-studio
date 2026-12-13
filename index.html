@@ -16,17 +16,6 @@
           fontFamily: {
             sans: ['Inter', 'system-ui', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            studio: {
-              bg: '#09090b',
-              panel: '#121216',
-              card: '#18181d',
-              border: 'rgba(255,255,255,0.09)',
-              accent: '#6366f1',
-              accentHover: '#4f46e5',
-              emerald: '#10b981'
-            }
           }
         }
       }
@@ -35,6 +24,7 @@
   <style>
     * {
       -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
     }
     body {
       background-color: #09090b;
@@ -47,18 +37,26 @@
       background-size: 24px 24px;
     }
     .glass-dock {
-      background: rgba(18, 18, 22, 0.90);
+      background: rgba(18, 18, 22, 0.92);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(255, 255, 255, 0.12);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
     }
+    .provider-card.selected {
+      border-color: #6366f1;
+      background-color: rgba(99, 102, 241, 0.08);
+      box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.45), 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+    .provider-card.selected .check-indicator {
+      opacity: 1;
+    }
     .floating-media-card {
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
     }
     .floating-media-card:hover {
-      transform: translateY(-4px) scale(1.01);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
       border-color: rgba(99, 102, 241, 0.55);
     }
     ::-webkit-scrollbar {
@@ -69,7 +67,7 @@
       background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.16);
       border-radius: 9999px;
     }
   </style>
@@ -83,24 +81,24 @@
   <section id="auth-screen" class="min-h-[100dvh] w-full canvas-grid flex flex-col items-center justify-center px-4 py-8">
     <div class="w-full max-w-3xl">
       <!-- Brand Header -->
-      <div class="text-center mb-8">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-indigo-300 mb-4">
+      <div class="text-center mb-7">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-indigo-300 mb-3.5">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          Multi-Engine AI Media Studio
+          Multi-Engine AI Creative Studio
         </div>
         <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">
           Aether<span class="text-indigo-400">Flow</span> Studio
         </h1>
         <p class="text-sm sm:text-base text-zinc-400 mt-2 max-w-lg mx-auto">
-          Pilih engine AI pilihanmu. Jika kredit harian salah satu model habis, kamu bisa langsung berpindah ke model lainnya kapan saja.
+          Pilih salah satu dari 3 model AI di bawah. Jika kredit harian satu model habis, kamu bisa langsung berpindah ke model lain kapan saja.
         </p>
       </div>
 
       <!-- 3 AI Model Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 mb-6" id="provider-cards">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 mb-5" id="provider-cards">
         <!-- Card 1: Pollinations.ai -->
         <button type="button" onclick="selectProvider('pollinations')" data-provider="pollinations"
-          class="provider-card group text-left p-5 rounded-2xl bg-[#121216] border border-white/10 hover:border-indigo-500/60 transition-all duration-200 flex flex-col justify-between focus:outline-none">
+          class="provider-card group text-left p-5 rounded-2xl bg-[#121216] border border-white/10 hover:border-indigo-500/60 transition-all duration-200 flex flex-col justify-between focus:outline-none cursor-pointer">
           <div>
             <div class="flex items-center justify-between mb-3">
               <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
@@ -111,17 +109,17 @@
               <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">MODEL 01</span>
             </div>
             <h2 class="text-base font-semibold text-white group-hover:text-indigo-300 transition-colors">Pollinations.ai</h2>
-            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">Mendukung Flux Image & Seedance/Wan Video dengan API Key gen.pollinations.ai.</p>
+            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">Generate gambar cepat (Flux) & video dengan API Key Pollinations atau token publik.</p>
           </div>
           <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-xs text-zinc-400">
             <span>Image & Video</span>
-            <span class="check-indicator text-indigo-400 font-medium opacity-0">Terpilih ✓</span>
+            <span class="check-indicator text-indigo-400 font-semibold opacity-0 transition-opacity">Terpilih ✓</span>
           </div>
         </button>
 
         <!-- Card 2: Fal.ai -->
         <button type="button" onclick="selectProvider('fal')" data-provider="fal"
-          class="provider-card group text-left p-5 rounded-2xl bg-[#121216] border border-white/10 hover:border-indigo-500/60 transition-all duration-200 flex flex-col justify-between focus:outline-none">
+          class="provider-card group text-left p-5 rounded-2xl bg-[#121216] border border-white/10 hover:border-indigo-500/60 transition-all duration-200 flex flex-col justify-between focus:outline-none cursor-pointer">
           <div>
             <div class="flex items-center justify-between mb-3">
               <div class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
@@ -132,17 +130,17 @@
               <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">MODEL 02</span>
             </div>
             <h2 class="text-base font-semibold text-white group-hover:text-indigo-300 transition-colors">Fal.ai</h2>
-            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">Terbaik untuk Image-to-Video realistis (Kling Video & Wan I2V) dengan kontrol gerakan tangan.</p>
+            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">Sangat akurat untuk Image-to-Video realistis (Kling Video v2.1) & Flux Schnell.</p>
           </div>
           <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-xs text-zinc-400">
-            <span>Kling & Wan I2V</span>
-            <span class="check-indicator text-indigo-400 font-medium opacity-0">Terpilih ✓</span>
+            <span>Kling & Flux</span>
+            <span class="check-indicator text-indigo-400 font-semibold opacity-0 transition-opacity">Terpilih ✓</span>
           </div>
         </button>
 
         <!-- Card 3: Gemini AI -->
         <button type="button" onclick="selectProvider('gemini')" data-provider="gemini"
-          class="provider-card group text-left p-5 rounded-2xl bg-[#121216] border border-white/10 hover:border-indigo-500/60 transition-all duration-200 flex flex-col justify-between focus:outline-none">
+          class="provider-card group text-left p-5 rounded-2xl bg-[#121216] border border-white/10 hover:border-indigo-500/60 transition-all duration-200 flex flex-col justify-between focus:outline-none cursor-pointer">
           <div>
             <div class="flex items-center justify-between mb-3">
               <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400">
@@ -153,24 +151,24 @@
               <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-sky-500/10 text-sky-300 border border-sky-500/20">MODEL 03</span>
             </div>
             <h2 class="text-base font-semibold text-white group-hover:text-indigo-300 transition-colors">Gemini AI</h2>
-            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">Google AI Studio dengan Imagen 3 & Google Veo untuk gerakan fisik manusia yang natural.</p>
+            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">Google AI / Cloud dengan Imagen 3 & Video Generation (butuh API Key Paid Tier).</p>
           </div>
           <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-xs text-zinc-400">
-            <span>Imagen & Veo</span>
-            <span class="check-indicator text-indigo-400 font-medium opacity-0">Terpilih ✓</span>
+            <span>Imagen & Video</span>
+            <span class="check-indicator text-indigo-400 font-semibold opacity-0 transition-opacity">Terpilih ✓</span>
           </div>
         </button>
       </div>
 
       <!-- API Key Confirmation Panel -->
-      <div id="api-key-panel" class="hidden rounded-2xl bg-[#121216] border border-white/10 p-5 sm:p-6 shadow-2xl transition-all duration-300">
+      <div id="api-key-panel" class="hidden rounded-2xl bg-[#121216] border border-white/15 p-5 sm:p-6 shadow-2xl">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <div>
             <h3 id="api-panel-title" class="text-base font-semibold text-white">Masukkan API Key</h3>
             <p id="api-panel-subtitle" class="text-xs text-zinc-400 mt-0.5">Kunci disimpan secara lokal di browser perangkatmu.</p>
           </div>
-          <button type="button" id="quick-demo-key-btn" onclick="fillDemoKey()" class="self-start sm:self-auto text-xs px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-indigo-300 border border-white/10 transition">
-            Gunakan Token Publik (Image Only)
+          <button type="button" id="quick-demo-key-btn" onclick="fillDemoKey()" class="hidden self-start sm:self-auto text-xs px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition cursor-pointer">
+            Gunakan Mode Gratis (Image)
           </button>
         </div>
 
@@ -179,8 +177,8 @@
             <input id="api-key-input" type="password" autocomplete="off" required
               placeholder="Tempel API Key di sini..."
               class="w-full h-12 pl-4 pr-11 rounded-xl bg-[#09090b] border border-white/15 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500 transition" />
-            <button type="button" onclick="toggleApiKeyVisibility()" aria-label="Toggle API Key visibility"
-              class="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white p-1">
+            <button type="button" onclick="toggleApiKeyVisibility()" aria-label="Tampilkan atau sembunyikan API Key"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white p-1.5 cursor-pointer">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -188,13 +186,20 @@
             </button>
           </div>
           <button type="submit" id="confirm-key-btn"
-            class="h-12 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:scale-[0.99] text-white font-medium text-sm flex items-center justify-center gap-2 transition shadow-lg shadow-indigo-600/25">
+            class="h-12 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:scale-[0.99] text-white font-medium text-sm flex items-center justify-center gap-2 transition shadow-lg shadow-indigo-600/25 cursor-pointer">
             <span>Konfirmasi & Masuk Studio</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
             </svg>
           </button>
         </form>
+
+        <!-- Back to Studio button if already unlocked before -->
+        <div id="return-studio-bar" class="hidden mt-3 pt-3 border-t border-white/10 flex justify-end">
+          <button type="button" onclick="returnToStudio()" class="text-xs text-zinc-400 hover:text-white transition cursor-pointer">
+            ← Kembali ke Studio tanpa mengubah kunci
+          </button>
+        </div>
       </div>
     </div>
   </section>
@@ -203,18 +208,18 @@
   <section id="studio-screen" class="hidden min-h-[100dvh] flex-col canvas-grid relative">
 
     <!-- Top Studio Header -->
-    <header class="sticky top-0 z-30 bg-[#09090b]/85 backdrop-blur-md border-b border-white/10 px-3 sm:px-6 py-2.5">
+    <header class="sticky top-0 z-30 bg-[#09090b]/90 backdrop-blur-md border-b border-white/10 px-3 sm:px-6 py-2.5">
       <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
         <!-- Logo & Active Provider Switcher -->
         <div class="flex items-center gap-2.5">
           <div class="flex items-center gap-2">
             <div class="w-7 h-7 rounded-lg bg-indigo-600 flex items-center justify-center font-bold text-xs text-white shadow-md shadow-indigo-600/30">AF</div>
-            <span class="font-semibold text-sm sm:text-base tracking-tight text-white hidden xs:inline">AetherFlow</span>
+            <span class="font-semibold text-sm sm:text-base tracking-tight text-white hidden sm:inline">AetherFlow</span>
           </div>
 
           <!-- Quick Model Switcher Pill -->
           <button type="button" onclick="openModelSwitcher()"
-            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#18181d] hover:bg-white/10 border border-white/10 text-xs font-medium text-zinc-200 transition"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#18181d] hover:bg-white/10 border border-white/10 text-xs font-medium text-zinc-200 transition cursor-pointer"
             title="Ganti Model AI atau API Key">
             <span id="active-provider-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
             <span id="active-provider-label">Pollinations.ai</span>
@@ -227,7 +232,7 @@
         <!-- 3 AI Generator Feature Tabs -->
         <nav class="flex items-center bg-[#121216] p-1 rounded-xl border border-white/10 overflow-x-auto max-w-full">
           <button type="button" onclick="switchMode('t2i')" data-mode="t2i"
-            class="mode-tab px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition flex items-center gap-1.5">
+            class="mode-tab px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
             </svg>
@@ -235,7 +240,7 @@
           </button>
 
           <button type="button" onclick="switchMode('t2v')" data-mode="t2v"
-            class="mode-tab px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition flex items-center gap-1.5">
+            class="mode-tab px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z" />
             </svg>
@@ -243,7 +248,7 @@
           </button>
 
           <button type="button" onclick="switchMode('i2v')" data-mode="i2v"
-            class="mode-tab px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition flex items-center gap-1.5">
+            class="mode-tab px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3.375 19.5h17.25m-17.25 0a1.125 1.125 0 01-1.125-1.125M3.375 19.5h1.5C5.496 19.5 6 18.996 6 18.375m-3.75 0V5.625m0 12.75v-1.5c0-.621.504-1.125 1.125-1.125m18.375 2.625V5.625m0 12.75c0 .621-.504 1.125-1.125 1.125m1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125m0 3.75h-1.5A1.125 1.125 0 0118 18.375M20.625 4.5H3.375m17.25 0c.621 0 1.125.504 1.125 1.125M20.625 4.5h-1.5C18.504 4.5 18 5.004 18 5.625m3.75 0v1.5c0 .621-.504 1.125-1.125 1.125M3.375 4.5c-.621 0-1.125.504-1.125 1.125M3.375 4.5h1.5C5.496 4.5 6 5.004 6 5.625m-3.75 0v1.5c0 .621.504 1.125 1.125 1.125m0 0h1.5m-1.5 0c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125m1.5-3.75C5.496 8.25 6 7.746 6 7.125v-1.5M4.875 8.25C5.496 8.25 6 8.754 6 9.375v1.5m0-5.25v5.25m0-5.25C6 5.004 6.504 4.5 7.125 4.5h9.75c.621 0 1.125.504 1.125 1.125m1.125 2.625h1.5m-1.5 0A1.125 1.125 0 0118 7.125v-1.5m1.125 2.625c-.621 0-1.125.504-1.125 1.125v1.5m2.625-2.625c.621 0 1.125.504 1.125 1.125v1.5c0 .621-.504 1.125-1.125 1.125M18 5.625v5.25M7.125 12h9.75m-9.75 0A1.125 1.125 0 016 10.875M7.125 12C6.504 12 6 12.504 6 13.125m0-2.25C6 11.496 5.496 12 4.875 12M18 10.875c0 .621-.504 1.125-1.125 1.125M18 10.875c0 .621.504 1.125 1.125 1.125m-2.25 0c.621 0 1.125.504 1.125 1.125m-12 5.25v-5.25m0 5.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125m-12 0v-1.5c0-.621-.504-1.125-1.125-1.125M18 18.375v-5.25m0 5.25v-1.5c0-.621.504-1.125 1.125-1.125M18 13.125v1.5c0 .621.504 1.125 1.125 1.125M18 13.125c0-.621.504-1.125 1.125-1.125M6 13.125v1.5c0 .621-.504 1.125-1.125 1.125M6 13.125C6 12.504 5.496 12 4.875 12m-1.5 0h1.5m-1.5 0c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125M19.125 12h1.5m0 0c.621 0 1.125.504 1.125 1.125v1.5c0 .621-.504 1.125-1.125 1.125m-17.25 0h1.5m14.25 0h1.5" />
             </svg>
@@ -252,16 +257,16 @@
         </nav>
 
         <!-- Clear Library Action -->
-        <button type="button" id="clear-canvas-btn" onclick="clearAllItems()" class="hidden text-xs text-zinc-400 hover:text-rose-400 px-2.5 py-1.5 rounded-lg hover:bg-white/5 transition">
+        <button type="button" id="clear-canvas-btn" onclick="clearAllItems()" class="hidden text-xs text-zinc-400 hover:text-rose-400 px-2.5 py-1.5 rounded-lg hover:bg-white/5 transition cursor-pointer">
           Bersihkan Canvas
         </button>
       </div>
     </header>
 
     <!-- MAIN CANVAS / FLOATING MEDIA LIBRARY AREA -->
-    <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-56 sm:pb-52">
+    <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-60 sm:pb-52">
       <!-- Empty State Canvas Placeholder -->
-      <div id="empty-canvas-state" class="h-[52vh] flex flex-col items-center justify-center text-center px-4 select-none">
+      <div id="empty-canvas-state" class="h-[50vh] flex flex-col items-center justify-center text-center px-4 select-none">
         <div class="w-16 h-16 rounded-2xl bg-white/[0.03] border border-white/10 flex items-center justify-center mb-4 text-zinc-500">
           <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
@@ -290,7 +295,7 @@
               <p class="text-[11px] text-emerald-400">Frame pertama terkunci • Siap dianimasikan AI</p>
             </div>
           </div>
-          <button type="button" onclick="removeUploadedI2VImage()" class="p-1.5 rounded-lg text-zinc-400 hover:text-rose-400 hover:bg-white/5 transition" title="Hapus gambar">
+          <button type="button" onclick="removeUploadedI2VImage()" class="p-1.5 rounded-lg text-zinc-400 hover:text-rose-400 hover:bg-white/5 transition cursor-pointer" title="Hapus gambar">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
@@ -300,7 +305,7 @@
         <!-- Prompt Textarea -->
         <div class="relative">
           <textarea id="prompt-input" rows="2"
-            placeholder="Deskripsikan gambar atau adegan gerakan video secara naratif..."
+            placeholder="Tempel prompt gambar atau deskripsi gerakan video di sini..."
             class="w-full bg-transparent text-sm sm:text-base text-white placeholder-zinc-500 resize-none focus:outline-none leading-relaxed max-h-32"></textarea>
         </div>
 
@@ -314,7 +319,7 @@
             <div id="i2v-upload-wrapper" class="hidden">
               <input type="file" id="i2v-file-input" accept="image/*" class="hidden" onchange="handleI2VFileUpload(event)" />
               <button type="button" onclick="document.getElementById('i2v-file-input').click()"
-                class="h-9 w-9 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/40 text-indigo-300 flex items-center justify-center transition active:scale-95"
+                class="h-9 w-9 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/40 text-indigo-300 flex items-center justify-center transition active:scale-95 cursor-pointer"
                 title="Upload gambar untuk dijadikan video">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
@@ -374,8 +379,8 @@
               <div class="flex items-center bg-[#09090b]/90 border border-white/10 rounded-xl px-2.5 h-9">
                 <span class="text-[11px] text-zinc-500 mr-1.5">Durasi</span>
                 <select id="video-duration" class="bg-transparent text-xs font-medium text-zinc-200 focus:outline-none cursor-pointer">
-                  <option value="5" class="bg-[#121216]">5 Detik</option>
-                  <option value="10" selected class="bg-[#121216]">10 Detik</option>
+                  <option value="5" selected class="bg-[#121216]">5 Detik</option>
+                  <option value="10" class="bg-[#121216]">10 Detik</option>
                 </select>
               </div>
             </div>
@@ -384,7 +389,7 @@
 
           <!-- BOTTOM-RIGHT GENERATE BUTTON -->
           <button type="button" id="generate-btn" onclick="handleGenerate()"
-            class="h-10 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98] text-white font-semibold text-xs sm:text-sm flex items-center gap-2 transition shadow-lg shadow-indigo-600/30 ml-auto">
+            class="h-10 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98] text-white font-semibold text-xs sm:text-sm flex items-center gap-2 transition shadow-lg shadow-indigo-600/30 ml-auto cursor-pointer">
             <svg id="generate-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
             </svg>
@@ -404,7 +409,7 @@
   <div id="preview-modal" class="hidden fixed inset-0 z-40 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6">
     <div class="absolute inset-0" onclick="closePreviewModal()"></div>
 
-    <!-- Centered Studio Frame -->
+    <!-- Centered Studio Frame (Not Full Screen) -->
     <div class="relative z-10 w-full max-w-2xl rounded-3xl bg-[#121216] border border-white/15 shadow-2xl overflow-visible flex flex-col">
 
       <!-- Top Modal Bar -->
@@ -413,7 +418,7 @@
           <span id="modal-badge-type" class="text-[11px] font-mono uppercase px-2 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">IMAGE</span>
           <span id="modal-badge-meta" class="text-xs text-zinc-400 font-mono truncate">1080p • 16:9</span>
         </div>
-        <button type="button" onclick="closePreviewModal()" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white flex items-center justify-center transition">
+        <button type="button" onclick="closePreviewModal()" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white flex items-center justify-center transition cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -436,7 +441,7 @@
         <!-- Split Download Control: [ Download ] [ > ] -->
         <div class="relative inline-flex items-center self-end sm:self-center shrink-0">
           <button type="button" id="modal-download-btn" onclick="executeModalDownload()"
-            class="h-10 pl-4 pr-3.5 rounded-l-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold flex items-center gap-2 transition shadow-lg shadow-emerald-600/20">
+            class="h-10 pl-4 pr-3.5 rounded-l-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold flex items-center gap-2 transition shadow-lg shadow-emerald-600/20 cursor-pointer">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
             </svg>
@@ -444,7 +449,7 @@
           </button>
 
           <button type="button" id="modal-quality-toggle" onclick="toggleQualityPopover(event)"
-            class="h-10 px-2.5 rounded-r-xl bg-emerald-700 hover:bg-emerald-600 border-l border-emerald-400/30 text-white flex items-center justify-center transition"
+            class="h-10 px-2.5 rounded-r-xl bg-emerald-700 hover:bg-emerald-600 border-l border-emerald-400/30 text-white flex items-center justify-center transition cursor-pointer"
             title="Pilih Resolusi & FPS">
             <span class="font-mono font-bold text-sm leading-none">&gt;</span>
           </button>
@@ -460,10 +465,12 @@
     </div>
   </div>
 
-  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <!-- ==================== COMPLETE JAVASCRIPT APPLICATION LOGIC ==================== -->
   <script>
+    // ==================== GLOBAL APPLICATION STATE ====================
     const STATE = {
       selectedProvider: null,
+      activeProvider: null,
       apiKeys: {
         pollinations: localStorage.getItem('af_key_pollinations') || '',
         fal: localStorage.getItem('af_key_fal') || '',
@@ -482,29 +489,596 @@
       pollinations: {
         name: 'Pollinations.ai',
         placeholder: 'Masukkan API Key Pollinations (sk_... / plln_...)',
-        subtitle: 'Untuk Image-to-Video asli gunakan API Key dari enter.pollinations.ai.',
+        subtitle: 'Bisa pakai API Key dari enter.pollinations.ai atau klik Mode Gratis untuk gambar.',
         allowPublicDemo: true,
         dotColor: 'bg-emerald-400'
       },
       fal: {
         name: 'Fal.ai',
         placeholder: 'Masukkan Fal.ai API Key (contoh: key_xxxx...)',
-        subtitle: 'Mendukung Kling Video & Wan I2V (gerakan tangan & produk paling akurat).',
+        subtitle: 'Mendukung Kling Video v2.1 & Flux Schnell (paling akurat untuk Image-to-Video).',
         allowPublicDemo: false,
         dotColor: 'bg-indigo-400'
       },
       gemini: {
         name: 'Gemini AI',
-        placeholder: 'Masukkan Google Gemini API Key (AIzaSy...)',
-        subtitle: 'Mendukung Imagen 3 & Gemini Omni 1.2 Flash Video (Wajib API Key Paid Tier).',
+        placeholder: 'Masukkan Google Gemini / Cloud API Key (AIzaSy...)',
+        subtitle: 'Mendukung Imagen 3 & Video Generation (pastikan Billing aktif untuk fitur video).',
         allowPublicDemo: false,
         dotColor: 'bg-sky-400'
       }
     };
-// ... existing code ... -->
-      // ==================== 2. GEMINI AI (GEMINI OMNI 1.2 FLASH) ====================
+
+    // ==================== TOAST HELPER (NO alert() USED) ====================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const styles = {
+        info: 'bg-[#18181d]/95 border-white/15 text-zinc-100',
+        success: 'bg-emerald-950/95 border-emerald-500/40 text-emerald-100',
+        error: 'bg-rose-950/95 border-rose-500/40 text-rose-100'
+      };
+
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-2xl text-xs sm:text-sm leading-relaxed transition-all duration-200 ${styles[type] || styles.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-6px)';
+        setTimeout(() => toast.remove(), 220);
+      }, 4800);
+    }
+
+    // ==================== STEP 1: MODEL & API KEY SELECTION ====================
+    function selectProvider(providerKey) {
+      STATE.selectedProvider = providerKey;
+      const meta = PROVIDER_META[providerKey];
+      if (!meta) return;
+
+      // Update active card visual highlight
+      document.querySelectorAll('.provider-card').forEach(card => {
+        if (card.dataset.provider === providerKey) {
+          card.classList.add('selected');
+        } else {
+          card.classList.remove('selected');
+        }
+      });
+
+      // Reveal API key panel
+      const panel = document.getElementById('api-key-panel');
+      const titleEl = document.getElementById('api-panel-title');
+      const subEl = document.getElementById('api-panel-subtitle');
+      const inputEl = document.getElementById('api-key-input');
+      const demoBtn = document.getElementById('quick-demo-key-btn');
+      const returnBar = document.getElementById('return-studio-bar');
+
+      panel.classList.remove('hidden');
+      titleEl.textContent = `Konfirmasi API Key — ${meta.name}`;
+      subEl.textContent = meta.subtitle;
+      inputEl.placeholder = meta.placeholder;
+      inputEl.value = STATE.apiKeys[providerKey] || '';
+
+      if (meta.allowPublicDemo) {
+        demoBtn.classList.remove('hidden');
+      } else {
+        demoBtn.classList.add('hidden');
+      }
+
+      if (STATE.activeProvider) {
+        returnBar.classList.remove('hidden');
+      } else {
+        returnBar.classList.add('hidden');
+      }
+
+      setTimeout(() => inputEl.focus(), 50);
+    }
+
+    function fillDemoKey() {
+      const inputEl = document.getElementById('api-key-input');
+      inputEl.value = 'PUBLIC_FREE_TIER';
+      showToast('Token mode gratis terisi. Klik "Konfirmasi & Masuk Studio".', 'info');
+    }
+
+    function toggleApiKeyVisibility() {
+      const inputEl = document.getElementById('api-key-input');
+      inputEl.type = inputEl.type === 'password' ? 'text' : 'password';
+    }
+
+    function confirmApiKey(event) {
+      event.preventDefault();
+      if (!STATE.selectedProvider) {
+        showToast('Silakan pilih salah satu model AI terlebih dahulu.', 'error');
+        return;
+      }
+
+      const rawKey = document.getElementById('api-key-input').value.trim();
+      if (!rawKey) {
+        showToast('API Key tidak boleh kosong.', 'error');
+        return;
+      }
+
+      // Basic format validation
+      if (STATE.selectedProvider === 'gemini' && !rawKey.startsWith('AIza')) {
+        showToast('Format API Key Gemini biasanya diawali "AIza...". Pastikan kunci valid.', 'info');
+      }
+
+      STATE.apiKeys[STATE.selectedProvider] = rawKey;
+      STATE.activeProvider = STATE.selectedProvider;
+      localStorage.setItem(`af_key_${STATE.selectedProvider}`, rawKey);
+
+      enterStudio();
+      showToast(`Terhubung ke ${PROVIDER_META[STATE.activeProvider].name}`, 'success');
+    }
+
+    function enterStudio() {
+      const meta = PROVIDER_META[STATE.activeProvider];
+      document.getElementById('active-provider-label').textContent = meta.name;
+      const dot = document.getElementById('active-provider-dot');
+      dot.className = `w-2 h-2 rounded-full ${meta.dotColor}`;
+
+      document.getElementById('auth-screen').classList.add('hidden');
+      const studio = document.getElementById('studio-screen');
+      studio.classList.remove('hidden');
+      studio.classList.add('flex');
+
+      switchMode(STATE.mode);
+    }
+
+    function openModelSwitcher() {
+      document.getElementById('studio-screen').classList.add('hidden');
+      document.getElementById('studio-screen').classList.remove('flex');
+      document.getElementById('auth-screen').classList.remove('hidden');
+      if (STATE.activeProvider) {
+        selectProvider(STATE.activeProvider);
+      }
+    }
+
+    function returnToStudio() {
+      if (STATE.activeProvider) {
+        enterStudio();
+      }
+    }
+
+    // ==================== STEP 2: FEATURE MODE SWITCHING ====================
+    function switchMode(newMode) {
+      STATE.mode = newMode;
+
+      // Update Tab Active Styling
+      document.querySelectorAll('.mode-tab').forEach(tab => {
+        if (tab.dataset.mode === newMode) {
+          tab.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+          tab.classList.remove('text-zinc-400', 'hover:text-white');
+        } else {
+          tab.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
+          tab.classList.add('text-zinc-400', 'hover:text-white');
+        }
+      });
+
+      const settingsT2I = document.getElementById('settings-t2i');
+      const settingsVideo = document.getElementById('settings-video');
+      const i2vUploadWrapper = document.getElementById('i2v-upload-wrapper');
+      const i2vPreviewBar = document.getElementById('i2v-preview-bar');
+      const promptInput = document.getElementById('prompt-input');
+      const btnText = document.getElementById('generate-btn-text');
+      const heading = document.getElementById('canvas-mode-heading');
+      const desc = document.getElementById('canvas-mode-desc');
+
+      if (newMode === 't2i') {
+        settingsT2I.classList.remove('hidden');
+        settingsVideo.classList.add('hidden');
+        i2vUploadWrapper.classList.add('hidden');
+        i2vPreviewBar.classList.add('hidden');
+        promptInput.placeholder = 'Tempel prompt untuk membuat gambar AI (contoh: Cyberpunk street in Jakarta at night, photorealistic, 8k)...';
+        btnText.textContent = 'Generate Image';
+        heading.textContent = 'Teks to Image Studio';
+        desc.textContent = 'Atur resolusi (720p/1080p), rasio (16:9 / 9:16), dan jumlah gambar di pojok kiri bawah, lalu tekan Generate.';
+      } else if (newMode === 't2v') {
+        settingsT2I.classList.add('hidden');
+        settingsVideo.classList.remove('hidden');
+        i2vUploadWrapper.classList.add('hidden');
+        i2vPreviewBar.classList.add('hidden');
+        promptInput.placeholder = 'Tempel prompt adegan video yang ingin dibuat dari teks...';
+        btnText.textContent = 'Generate Video';
+        heading.textContent = 'Teks to Video Studio';
+        desc.textContent = 'Pilih resolusi & FPS (720p/1080p • 24/30fps) serta rasio aspek di pojok kiri bawah, lalu tekan Generate Video.';
+      } else if (newMode === 'i2v') {
+        settingsT2I.classList.add('hidden');
+        settingsVideo.classList.remove('hidden');
+        i2vUploadWrapper.classList.remove('hidden');
+        if (STATE.uploadedI2VDataUrl) {
+          i2vPreviewBar.classList.remove('hidden');
+        }
+        promptInput.placeholder = 'Klik tombol "+" di kiri bawah untuk upload gambar, lalu jelaskan gerakan videonya...';
+        btnText.textContent = 'Generate Video';
+        heading.textContent = 'Image to Video Studio';
+        desc.textContent = 'Upload gambar referensi lewat tombol "+", atur resolusi & FPS, lalu tulis gerakan yang diinginkan.';
+      }
+    }
+
+    // ==================== IMAGE UPLOAD FOR IMAGE-TO-VIDEO ====================
+    function handleI2VFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      if (!file.type.startsWith('image/')) {
+        showToast('File harus berupa gambar (JPG, PNG, WEBP).', 'error');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        // Compress/resize cleanly so API payloads never exceed limits
+        const img = new Image();
+        img.onload = function() {
+          const maxDim = 1024;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const optimizedDataUrl = canvas.toDataURL('image/jpeg', 0.9);
+
+          STATE.uploadedI2VDataUrl = optimizedDataUrl;
+          STATE.uploadedI2VName = file.name;
+
+          document.getElementById('i2v-thumb-preview').src = optimizedDataUrl;
+          document.getElementById('i2v-file-name').textContent = file.name;
+          document.getElementById('i2v-preview-bar').classList.remove('hidden');
+
+          // Also add uploaded image as a floating card on the canvas library
+          addMediaItemToCanvas({
+            type: 'image',
+            isUpload: true,
+            url: optimizedDataUrl,
+            prompt: `Uploaded Image: ${file.name}`,
+            provider: 'Local Upload',
+            resolution: `${w}x${h}`,
+            aspect: w >= h ? '16:9' : '9:16',
+            fps: null
+          });
+
+          showToast(`Gambar "${file.name}" berhasil dimuat.`, 'success');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    function removeUploadedI2VImage() {
+      STATE.uploadedI2VDataUrl = null;
+      STATE.uploadedI2VName = '';
+      document.getElementById('i2v-preview-bar').classList.add('hidden');
+      document.getElementById('i2v-thumb-preview').src = '';
+    }
+
+    // ==================== SMART JSON-TO-PROMPT NORMALIZER ====================
+    function normalizePrompt(rawPrompt) {
+      const trimmed = rawPrompt.trim();
+      if (!trimmed.startsWith('{') && !trimmed.startsWith('[')) {
+        return trimmed;
+      }
+      try {
+        const parsed = JSON.parse(trimmed);
+        const parts = [];
+        if (parsed.visual_style) parts.push(parsed.visual_style);
+        if (parsed.camera && parsed.camera.perspective) parts.push(parsed.camera.perspective);
+        if (parsed.camera && parsed.camera.movement) parts.push(parsed.camera.movement);
+        if (parsed.reference_image_rules && parsed.reference_image_rules.product_identity) {
+          parts.push(parsed.reference_image_rules.product_identity);
+        }
+        if (Array.isArray(parsed.timeline)) {
+          parsed.timeline.forEach(step => {
+            if (step.movement) parts.push(step.movement);
+          });
+        }
+        if (parsed.human_motion && parsed.human_motion.style) {
+          parts.push(parsed.human_motion.style);
+        }
+        if (parts.length > 0) {
+          return parts.join(' ').replace(/\s+/g, ' ').trim();
+        }
+      } catch (e) {
+        // Not valid JSON, return raw text
+      }
+      return trimmed;
+    }
+
+    // ==================== HELPER: RESOLUTION DIMENSIONS ====================
+    function getDimensions(resolution, aspect) {
+      const is720 = resolution === '720p';
+      if (aspect === '9:16') {
+        return is720 ? { width: 720, height: 1280 } : { width: 1080, height: 1920 };
+      }
+      return is720 ? { width: 1280, height: 720 } : { width: 1920, height: 1080 };
+    }
+
+    function setGeneratingUI(loading, labelText) {
+      STATE.isGenerating = loading;
+      const btn = document.getElementById('generate-btn');
+      const icon = document.getElementById('generate-icon');
+      const spinner = document.getElementById('generate-spinner');
+      const text = document.getElementById('generate-btn-text');
+
+      btn.disabled = loading;
+      if (loading) {
+        icon.classList.add('hidden');
+        spinner.classList.remove('hidden');
+        text.textContent = labelText || 'Memproses...';
+      } else {
+        icon.classList.remove('hidden');
+        spinner.classList.add('hidden');
+        text.textContent = STATE.mode === 't2i' ? 'Generate Image' : 'Generate Video';
+      }
+    }
+
+    // ==================== MAIN GENERATE DISPATCHER ====================
+    async function handleGenerate() {
+      if (STATE.isGenerating) return;
+
+      const rawPrompt = document.getElementById('prompt-input').value.trim();
+      if (!rawPrompt) {
+        showToast('Silakan masukkan prompt terlebih dahulu.', 'error');
+        return;
+      }
+
+      if (STATE.mode === 'i2v' && !STATE.uploadedI2VDataUrl) {
+        showToast('Klik tombol "+" di pojok kiri bawah untuk upload gambar terlebih dahulu.', 'error');
+        return;
+      }
+
+      const cleanPrompt = normalizePrompt(rawPrompt);
+      const provider = STATE.activeProvider;
+      const apiKey = STATE.apiKeys[provider];
+
+      try {
+        if (STATE.mode === 't2i') {
+          const resolution = document.getElementById('t2i-resolution').value;
+          const aspect = document.getElementById('t2i-aspect').value;
+          const count = parseInt(document.getElementById('t2i-count').value, 10) || 1;
+
+          setGeneratingUI(true, `Generating (${count})...`);
+          const urls = await generateImages(provider, apiKey, cleanPrompt, resolution, aspect, count);
+
+          urls.forEach(url => {
+            addMediaItemToCanvas({
+              type: 'image',
+              isUpload: false,
+              url,
+              prompt: rawPrompt,
+              provider: PROVIDER_META[provider].name,
+              resolution,
+              aspect,
+              fps: null
+            });
+          });
+
+          showToast(`${urls.length} gambar berhasil dibuat!`, 'success');
+        } else {
+          const resFps = document.getElementById('video-res-fps').value;
+          const [resolution, fps] = resFps.split('-');
+          const aspect = document.getElementById('video-aspect').value;
+          const duration = document.getElementById('video-duration').value;
+          const sourceImage = STATE.mode === 'i2v' ? STATE.uploadedI2VDataUrl : null;
+
+          setGeneratingUI(true, 'Rendering Video...');
+          const videoUrl = await generateVideo(provider, apiKey, cleanPrompt, aspect, duration, resolution, sourceImage);
+
+          addMediaItemToCanvas({
+            type: 'video',
+            isUpload: false,
+            url: videoUrl,
+            prompt: rawPrompt,
+            provider: PROVIDER_META[provider].name,
+            resolution,
+            aspect,
+            fps: `${fps}fps`
+          });
+
+          showToast('Video berhasil di-generate!', 'success');
+        }
+      } catch (err) {
+        console.error(err);
+        showToast(err.message || 'Terjadi kesalahan saat generate media.', 'error');
+      } finally {
+        setGeneratingUI(false);
+      }
+    }
+
+    // ==================== ENGINE 1: TEXT TO IMAGE ====================
+    async function generateImages(provider, apiKey, prompt, resolution, aspect, count) {
+      const { width, height } = getDimensions(resolution, aspect);
+      const results = [];
+
+      if (provider === 'pollinations') {
+        const useAuthEndpoint = apiKey && apiKey !== 'PUBLIC_FREE_TIER';
+        for (let i = 0; i < count; i++) {
+          const seed = Math.floor(Math.random() * 999999) + i;
+          const encoded = encodeURIComponent(prompt);
+          if (useAuthEndpoint) {
+            const url = `https://gen.pollinations.ai/image/${encoded}?model=flux&width=${width}&height=${height}&seed=${seed}&nologo=true`;
+            const res = await fetch(url, {
+              headers: { 'Authorization': `Bearer ${apiKey}` }
+            });
+            if (!res.ok) throw new Error(`Pollinations Image Error (${res.status}). Periksa API Key atau ganti ke Mode Gratis.`);
+            const blob = await res.blob();
+            results.push(URL.createObjectURL(blob));
+          } else {
+            const url = `https://image.pollinations.ai/prompt/${encoded}?width=${width}&height=${height}&seed=${seed}&nologo=true&model=flux`;
+            const res = await fetch(url);
+            if (!res.ok) throw new Error(`Pollinations server sibuk (${res.status}). Coba beberapa detik lagi.`);
+            const blob = await res.blob();
+            results.push(URL.createObjectURL(blob));
+          }
+        }
+        return results;
+      }
+
+      if (provider === 'fal') {
+        const res = await fetch('https://fal.run/fal-ai/flux/schnell', {
+          method: 'POST',
+          headers: {
+            'Authorization': `Key ${apiKey}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            prompt,
+            image_size: { width, height },
+            num_images: count,
+            enable_safety_checker: false
+          })
+        });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(`Fal.ai Error: ${err.detail || res.statusText}`);
+        }
+        const data = await res.json();
+        return (data.images || []).map(img => img.url);
+      }
+
       if (provider === 'gemini') {
-        setGeneratingUI(true, 'Gemini Omni Render...');
+        // Try Imagen 3 first
+        const imagenRes = await fetch('https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict', {
+          method: 'POST',
+          headers: {
+            'x-goog-api-key': apiKey,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            instances: [{ prompt }],
+            parameters: {
+              sampleCount: count,
+              aspectRatio: aspect
+            }
+          })
+        });
+
+        if (imagenRes.ok) {
+          const data = await imagenRes.json();
+          const preds = data.predictions || [];
+          if (preds.length > 0) {
+            return preds.map(p => `data:${p.mimeType || 'image/png'};base64,${p.bytesBase64Encoded}`);
+          }
+        }
+
+        // Fallback to Gemini 2.5 Flash Image if Imagen 3 is restricted on that API key
+        for (let i = 0; i < count; i++) {
+          const flashRes = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent', {
+            method: 'POST',
+            headers: {
+              'x-goog-api-key': apiKey,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: `${prompt} (Aspect ratio ${aspect})` }] }],
+              generationConfig: { responseModalities: ['IMAGE'] }
+            })
+          });
+          if (!flashRes.ok) {
+            const err = await flashRes.json().catch(() => ({}));
+            throw new Error(`Gemini Image Error: ${err?.error?.message || flashRes.status}`);
+          }
+          const fData = await flashRes.json();
+          const parts = fData?.candidates?.[0]?.content?.parts || [];
+          const imgPart = parts.find(p => p.inlineData);
+          if (imgPart) {
+            results.push(`data:${imgPart.inlineData.mimeType || 'image/png'};base64,${imgPart.inlineData.data}`);
+          }
+        }
+        if (results.length === 0) throw new Error('Gemini tidak mengembalikan data gambar.');
+        return results;
+      }
+
+      throw new Error('Provider AI tidak dikenali.');
+    }
+
+    // ==================== ENGINE 2 & 3: TEXT-TO-VIDEO & IMAGE-TO-VIDEO ====================
+    async function generateVideo(provider, apiKey, prompt, aspect, duration, resolution, sourceImage) {
+      // 1. FAL.AI (Kling Video v2.1 Queue API with polling)
+      if (provider === 'fal') {
+        const endpoint = sourceImage
+          ? 'https://queue.fal.run/fal-ai/kling-video/v2.1/standard/image-to-video'
+          : 'https://queue.fal.run/fal-ai/kling-video/v2.1/standard/text-to-video';
+
+        const payload = {
+          prompt,
+          duration: String(duration),
+          aspect_ratio: aspect
+        };
+        if (sourceImage) {
+          payload.image_url = sourceImage;
+        }
+
+        const submitRes = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Authorization': `Key ${apiKey}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (!submitRes.ok) {
+          const err = await submitRes.json().catch(() => ({}));
+          throw new Error(`Fal.ai Video Error: ${err.detail || submitRes.status}`);
+        }
+
+        const queueData = await submitRes.json();
+        if (queueData.video && queueData.video.url) {
+          return queueData.video.url;
+        }
+
+        const statusUrl = queueData.status_url;
+        const responseUrl = queueData.response_url;
+        if (!statusUrl || !responseUrl) {
+          throw new Error('Fal.ai tidak mengembalikan URL antrian video.');
+        }
+
+        // Poll up to 4 minutes
+        for (let attempt = 0; attempt < 80; attempt++) {
+          await new Promise(r => setTimeout(r, 3000));
+          setGeneratingUI(true, `Fal.ai Render (${(attempt + 1) * 3}s)...`);
+
+          const stRes = await fetch(statusUrl, {
+            headers: { 'Authorization': `Key ${apiKey}` }
+          });
+          if (!stRes.ok) continue;
+          const stJson = await stRes.json();
+
+          if (stJson.status === 'COMPLETED') {
+            const finalRes = await fetch(responseUrl, {
+              headers: { 'Authorization': `Key ${apiKey}` }
+            });
+            const finalJson = await finalRes.json();
+            if (finalJson.video && finalJson.video.url) {
+              return finalJson.video.url;
+            }
+            throw new Error('Video selesai namun URL tidak ditemukan.');
+          }
+          if (stJson.status === 'FAILED') {
+            throw new Error(`Fal.ai gagal merender video: ${stJson.error || 'Unknown error'}`);
+          }
+        }
+        throw new Error('Waktu tunggu render video habis (Timeout).');
+      }
+
+      // 2. GEMINI AI (Gemini Omni 1.2 Flash -> Veo Fallback)
+      if (provider === 'gemini') {
+        setGeneratingUI(true, 'Mengirim ke Gemini Video...');
 
         const inputItems = [];
         if (sourceImage) {
@@ -517,13 +1091,7 @@
             });
           }
         }
-        inputItems.push({
-          type: 'text',
-          text: prompt
-        });
-
-        const resFps = document.getElementById('video-res-fps').value;
-        const [resolution] = resFps.split('-');
+        inputItems.push({ type: 'text', text: prompt });
 
         const res = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
           method: 'POST',
@@ -543,35 +1111,320 @@
           })
         });
 
-        if (!res.ok) {
-          const errJson = await res.json().catch(() => ({}));
-          const rawMsg = errJson?.error?.message || `HTTP ${res.status}`;
-          if (res.status === 404 || res.status === 403 || res.status === 400) {
-            throw new Error(`API Key Gemini kamu masih Free Tier atau belum aktif billing untuk video (${rawMsg}). Silakan ganti ke Fal.ai di pojok kiri atas.`);
-          }
-          throw new Error(`Gemini Video Error: ${rawMsg}`);
-        }
-
-        const data = await res.json();
-        const steps = data.steps || [];
-        for (const step of steps) {
-          if (step.type === 'model_output' && Array.isArray(step.content)) {
-            const videoContent = step.content.find(c => c.type === 'video');
-            if (videoContent?.data) {
-              return `data:${videoContent.mime_type || 'video/mp4'};base64,${videoContent.data}`;
-            }
-            if (videoContent?.uri) {
-              const vidFetch = await fetch(videoContent.uri, {
-                headers: { 'x-goog-api-key': apiKey }
-              });
-              const vidBlob = await vidFetch.blob();
-              return URL.createObjectURL(vidBlob);
+        if (res.ok) {
+          const data = await res.json();
+          const steps = data.steps || [];
+          for (const step of steps) {
+            if (step.type === 'model_output' && Array.isArray(step.content)) {
+              const videoContent = step.content.find(c => c.type === 'video');
+              if (videoContent?.data) {
+                return `data:${videoContent.mime_type || 'video/mp4'};base64,${videoContent.data}`;
+              }
+              if (videoContent?.uri) {
+                const vidFetch = await fetch(videoContent.uri, {
+                  headers: { 'x-goog-api-key': apiKey }
+                });
+                const vidBlob = await vidFetch.blob();
+                return URL.createObjectURL(vidBlob);
+              }
             }
           }
         }
 
-        throw new Error('Gemini Omni selesai memproses tetapi data video tidak ditemukan di respons.');
+        const errJson = await res.json().catch(() => ({}));
+        const rawMsg = errJson?.error?.message || `HTTP ${res.status}`;
+        throw new Error(`Gemini Video ditolak (${rawMsg}). Pastikan Billing aktif di Google Cloud Console atau pindah ke Fal.ai di menu kiri atas.`);
       }
 
-      // ==================== 3. POLLINATIONS.AI VIDEO ====================
-// ... existing code ... -->
+      // 3. POLLINATIONS.AI VIDEO
+      if (provider === 'pollinations') {
+        if (!apiKey || apiKey === 'PUBLIC_FREE_TIER') {
+          throw new Error('Mode Gratis Pollinations hanya untuk Gambar. Masukkan API Key dari enter.pollinations.ai atau pindah ke Fal.ai.');
+        }
+        setGeneratingUI(true, 'Pollinations Video...');
+        const encoded = encodeURIComponent(prompt);
+        const url = new URL(`https://gen.pollinations.ai/video/${encoded}`);
+        url.searchParams.set('model', 'wan');
+        url.searchParams.set('aspectRatio', aspect);
+        url.searchParams.set('duration', String(duration));
+
+        const res = await fetch(url.toString(), {
+          headers: { 'Authorization': `Bearer ${apiKey}` }
+        });
+        if (!res.ok) {
+          throw new Error(`Pollinations Video Error (${res.status}). Pastikan kredit pollen mencukupi atau ganti ke Fal.ai.`);
+        }
+        const blob = await res.blob();
+        return URL.createObjectURL(blob);
+      }
+
+      throw new Error('Provider tidak mendukung generate video.');
+    }
+
+    // ==================== FLOATING CANVAS LIBRARY RENDERING ====================
+    function addMediaItemToCanvas(itemData) {
+      const item = {
+        id: 'media_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        ...itemData
+      };
+      STATE.items.unshift(item);
+      renderCanvasGrid();
+    }
+
+    function clearAllItems() {
+      STATE.items = [];
+      renderCanvasGrid();
+      showToast('Canvas berhasil dibersihkan.', 'info');
+    }
+
+    function renderCanvasGrid() {
+      const grid = document.getElementById('floating-media-grid');
+      const emptyState = document.getElementById('empty-canvas-state');
+      const clearBtn = document.getElementById('clear-canvas-btn');
+
+      if (STATE.items.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        clearBtn.classList.add('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      clearBtn.classList.remove('hidden');
+
+      grid.innerHTML = STATE.items.map(item => {
+        const isVideo = item.type === 'video';
+        const badgeLabel = item.isUpload ? 'UPLOAD' : (isVideo ? 'VIDEO' : 'IMAGE');
+        const badgeClass = item.isUpload
+          ? 'bg-amber-500/20 text-amber-300 border-amber-500/30'
+          : (isVideo
+              ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
+              : 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30');
+        const metaText = isVideo
+          ? `${item.resolution} • ${item.fps || '30fps'} • ${item.aspect}`
+          : `${item.resolution} • ${item.aspect}`;
+
+        return `
+          <div onclick="openPreviewModal('${item.id}')"
+            class="floating-media-card group relative rounded-2xl bg-[#121216] border border-white/10 overflow-hidden cursor-pointer flex flex-col">
+            <div class="relative aspect-square w-full bg-[#09090b] overflow-hidden">
+              ${isVideo
+                ? `<video src="${item.url}" muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()" class="w-full h-full object-cover"></video>
+                   <div class="absolute inset-0 flex items-center justify-center bg-black/25 group-hover:bg-black/10 transition">
+                     <div class="w-10 h-10 rounded-full bg-black/65 border border-white/25 flex items-center justify-center text-white">
+                       <svg class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                     </div>
+                   </div>`
+                : `<img src="${item.url}" alt="Generated media" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />`
+              }
+              <span class="absolute top-2.5 left-2.5 text-[10px] font-mono font-semibold px-2 py-0.5 rounded-md border backdrop-blur-md ${badgeClass}">
+                ${badgeLabel}
+              </span>
+            </div>
+            <div class="p-3 flex flex-col gap-1">
+              <p class="text-xs text-zinc-200 line-clamp-1 font-medium">${escapeHtml(item.prompt)}</p>
+              <div class="flex items-center justify-between text-[10px] font-mono text-zinc-500">
+                <span>${metaText}</span>
+                <span class="text-indigo-400 group-hover:underline">Buka ↗</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // ==================== CENTER PREVIEW MODAL & SPLIT DOWNLOAD '>' ====================
+    function openPreviewModal(itemId) {
+      const item = STATE.items.find(i => i.id === itemId);
+      if (!item) return;
+
+      STATE.activeModalItem = item;
+      const isVideo = item.type === 'video';
+
+      const modal = document.getElementById('preview-modal');
+      const imgEl = document.getElementById('modal-image');
+      const vidEl = document.getElementById('modal-video');
+      const badgeType = document.getElementById('modal-badge-type');
+      const badgeMeta = document.getElementById('modal-badge-meta');
+      const promptText = document.getElementById('modal-prompt-text');
+      const providerInfo = document.getElementById('modal-provider-info');
+
+      badgeType.textContent = item.isUpload ? 'UPLOADED IMAGE' : (isVideo ? 'AI VIDEO' : 'AI IMAGE');
+      badgeMeta.textContent = isVideo
+        ? `${item.resolution} • ${item.fps || '30fps'} • ${item.aspect}`
+        : `${item.resolution} • ${item.aspect}`;
+      promptText.textContent = item.prompt;
+      providerInfo.textContent = `Engine: ${item.provider}`;
+
+      if (isVideo) {
+        imgEl.classList.add('hidden');
+        vidEl.classList.remove('hidden');
+        vidEl.src = item.url;
+        vidEl.play().catch(() => {});
+      } else {
+        vidEl.pause();
+        vidEl.classList.add('hidden');
+        imgEl.classList.remove('hidden');
+        imgEl.src = item.url;
+      }
+
+      // Build export presets matching the settings used before generating
+      const presets = isVideo
+        ? [
+            { id: '720p-24fps', label: '720p • 24fps', res: '720p', fps: '24fps' },
+            { id: '720p-30fps', label: '720p • 30fps', res: '720p', fps: '30fps' },
+            { id: '1080p-24fps', label: '1080p • 24fps', res: '1080p', fps: '24fps' },
+            { id: '1080p-30fps', label: '1080p • 30fps', res: '1080p', fps: '30fps' }
+          ]
+        : [
+            { id: '720p', label: '720p (HD)', res: '720p', fps: null },
+            { id: '1080p', label: '1080p (Full HD)', res: '1080p', fps: null }
+          ];
+
+      const defaultPresetId = isVideo
+        ? `${item.resolution}-${item.fps || '30fps'}`
+        : (item.resolution === '720p' ? '720p' : '1080p');
+
+      STATE.selectedExportPreset = presets.find(p => p.id === defaultPresetId) || presets[0];
+      updateDownloadButtonLabel();
+      renderQualityPopoverOptions(presets);
+
+      document.getElementById('quality-popover').classList.add('hidden');
+      modal.classList.remove('hidden');
+    }
+
+    function closePreviewModal() {
+      const vidEl = document.getElementById('modal-video');
+      vidEl.pause();
+      document.getElementById('quality-popover').classList.add('hidden');
+      document.getElementById('preview-modal').classList.add('hidden');
+      STATE.activeModalItem = null;
+    }
+
+    function toggleQualityPopover(event) {
+      event.stopPropagation();
+      const popover = document.getElementById('quality-popover');
+      popover.classList.toggle('hidden');
+    }
+
+    function renderQualityPopoverOptions(presets) {
+      const list = document.getElementById('quality-options-list');
+      list.innerHTML = presets.map(preset => {
+        const isSelected = STATE.selectedExportPreset && STATE.selectedExportPreset.id === preset.id;
+        return `
+          <button type="button" onclick="selectExportPreset('${preset.id}', '${preset.label}', '${preset.res}', '${preset.fps || ''}')"
+            class="w-full text-left px-3 py-2 rounded-xl text-xs flex items-center justify-between transition cursor-pointer ${isSelected ? 'bg-emerald-500/20 text-emerald-300 font-semibold' : 'text-zinc-300 hover:bg-white/10'}">
+            <span>${preset.label}</span>
+            <span>${isSelected ? '✓' : ''}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectExportPreset(id, label, res, fps) {
+      STATE.selectedExportPreset = { id, label, res, fps: fps || null };
+      updateDownloadButtonLabel();
+      document.getElementById('quality-popover').classList.add('hidden');
+
+      const isVideo = STATE.activeModalItem && STATE.activeModalItem.type === 'video';
+      const presets = isVideo
+        ? [
+            { id: '720p-24fps', label: '720p • 24fps', res: '720p', fps: '24fps' },
+            { id: '720p-30fps', label: '720p • 30fps', res: '720p', fps: '30fps' },
+            { id: '1080p-24fps', label: '1080p • 24fps', res: '1080p', fps: '24fps' },
+            { id: '1080p-30fps', label: '1080p • 30fps', res: '1080p', fps: '30fps' }
+          ]
+        : [
+            { id: '720p', label: '720p (HD)', res: '720p', fps: null },
+            { id: '1080p', label: '1080p (Full HD)', res: '1080p', fps: null }
+          ];
+      renderQualityPopoverOptions(presets);
+      showToast(`Format unduhan dipilih: ${label}`, 'info');
+    }
+
+    function updateDownloadButtonLabel() {
+      const labelEl = document.getElementById('modal-download-label');
+      if (!STATE.selectedExportPreset) return;
+      const shortTag = STATE.selectedExportPreset.fps
+        ? `${STATE.selectedExportPreset.res} ${STATE.selectedExportPreset.fps}`
+        : STATE.selectedExportPreset.res;
+      labelEl.textContent = `Download (${shortTag})`;
+    }
+
+    async function executeModalDownload() {
+      const item = STATE.activeModalItem;
+      if (!item) return;
+
+      const preset = STATE.selectedExportPreset || { res: item.resolution, fps: item.fps };
+      const tag = preset.fps ? `${preset.res}_${preset.fps}` : preset.res;
+      const ext = item.type === 'video' ? 'mp4' : 'png';
+      const filename = `AetherFlow_${tag}_${Date.now()}.${ext}`;
+
+      showToast(`Mengunduh ${filename}...`, 'info');
+
+      try {
+        // For images, resize on canvas if user selected 720p vs 1080p
+        if (item.type === 'image') {
+          const img = new Image();
+          img.crossOrigin = 'anonymous';
+          await new Promise((resolve, reject) => {
+            img.onload = resolve;
+            img.onerror = reject;
+            img.src = item.url;
+          });
+
+          const targetDim = getDimensions(preset.res, item.aspect);
+          const canvas = document.createElement('canvas');
+          canvas.width = targetDim.width;
+          canvas.height = targetDim.height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          canvas.toBlob(blob => {
+            if (!blob) return;
+            triggerBrowserDownload(URL.createObjectURL(blob), filename);
+          }, 'image/png');
+          return;
+        }
+
+        // For video, fetch blob so cross-origin URLs download cleanly on Android Chrome
+        const res = await fetch(item.url);
+        const blob = await res.blob();
+        triggerBrowserDownload(URL.createObjectURL(blob), filename);
+      } catch (err) {
+        // Fallback direct link download
+        triggerBrowserDownload(item.url, filename);
+      }
+    }
+
+    function triggerBrowserDownload(url, filename) {
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.target = '_blank';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    // Close quality popover when clicking outside inside modal
+    document.addEventListener('click', function(e) {
+      const popover = document.getElementById('quality-popover');
+      const toggleBtn = document.getElementById('modal-quality-toggle');
+      if (popover && !popover.classList.contains('hidden')) {
+        if (!popover.contains(e.target) && toggleBtn && !toggleBtn.contains(e.target)) {
+          popover.classList.add('hidden');
+        }
+      }
+    });
+  </script>
+</body>
+</html>
