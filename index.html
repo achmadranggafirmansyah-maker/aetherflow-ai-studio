@@ -33,7 +33,6 @@
     }
   </script>
   <style>
-    /* Custom minimalist scrollbar & studio dot-grid background */
     * {
       -webkit-tap-highlight-color: transparent;
     }
@@ -48,7 +47,7 @@
       background-size: 24px 24px;
     }
     .glass-dock {
-      background: rgba(18, 18, 22, 0.88);
+      background: rgba(18, 18, 22, 0.90);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(255, 255, 255, 0.12);
@@ -62,7 +61,6 @@
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
       border-color: rgba(99, 102, 241, 0.55);
     }
-    /* Custom subtle scrollbars */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -73,13 +71,6 @@
     ::-webkit-scrollbar-thumb {
       background: rgba(255, 255, 255, 0.15);
       border-radius: 9999px;
-    }
-    @keyframes pulseGlow {
-      0%, 100% { opacity: 0.65; }
-      50% { opacity: 1; }
-    }
-    .animate-glow {
-      animation: pulseGlow 2s infinite ease-in-out;
     }
   </style>
 </head>
@@ -101,7 +92,7 @@
           Aether<span class="text-indigo-400">Flow</span> Studio
         </h1>
         <p class="text-sm sm:text-base text-zinc-400 mt-2 max-w-lg mx-auto">
-          Pilih engine AI pilihanmu. Jika limit harian salah satu model habis, kamu bisa langsung berpindah ke model lainnya kapan saja.
+          Pilih engine AI pilihanmu. Jika kredit harian salah satu model habis, kamu bisa langsung berpindah ke model lainnya kapan saja.
         </p>
       </div>
 
@@ -120,7 +111,7 @@
               <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">MODEL 01</span>
             </div>
             <h2 class="text-base font-semibold text-white group-hover:text-indigo-300 transition-colors">Pollinations.ai</h2>
-            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">Cepat, ringan, mendukung Flux & video synthesis dengan token API fleksibel.</p>
+            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">Mendukung Flux Image & Seedance/Wan Video dengan API Key gen.pollinations.ai.</p>
           </div>
           <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-xs text-zinc-400">
             <span>Image & Video</span>
@@ -141,10 +132,10 @@
               <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">MODEL 02</span>
             </div>
             <h2 class="text-base font-semibold text-white group-hover:text-indigo-300 transition-colors">Fal.ai</h2>
-            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">Inference ultra-cepat untuk Flux Pro, Wan Video, dan Image-to-Video sinematik.</p>
+            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">Terbaik untuk Image-to-Video realistis (Kling Video & Wan I2V) dengan kontrol gerakan tangan.</p>
           </div>
           <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-xs text-zinc-400">
-            <span>Pro Inference</span>
+            <span>Kling & Wan I2V</span>
             <span class="check-indicator text-indigo-400 font-medium opacity-0">Terpilih ✓</span>
           </div>
         </button>
@@ -162,16 +153,16 @@
               <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-sky-500/10 text-sky-300 border border-sky-500/20">MODEL 03</span>
             </div>
             <h2 class="text-base font-semibold text-white group-hover:text-indigo-300 transition-colors">Gemini AI</h2>
-            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">Ekosistem Google AI Studio (Imagen & Veo) dengan akurasi pemahaman prompt tinggi.</p>
+            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">Google AI Studio dengan Imagen 3 & Google Veo untuk gerakan fisik manusia yang natural.</p>
           </div>
           <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-xs text-zinc-400">
-            <span>Google AI Studio</span>
+            <span>Imagen & Veo</span>
             <span class="check-indicator text-indigo-400 font-medium opacity-0">Terpilih ✓</span>
           </div>
         </button>
       </div>
 
-      <!-- API Key Confirmation Panel (Appears after selecting a model) -->
+      <!-- API Key Confirmation Panel -->
       <div id="api-key-panel" class="hidden rounded-2xl bg-[#121216] border border-white/10 p-5 sm:p-6 shadow-2xl transition-all duration-300">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <div>
@@ -179,7 +170,7 @@
             <p id="api-panel-subtitle" class="text-xs text-zinc-400 mt-0.5">Kunci disimpan secara lokal di browser perangkatmu.</p>
           </div>
           <button type="button" id="quick-demo-key-btn" onclick="fillDemoKey()" class="self-start sm:self-auto text-xs px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-indigo-300 border border-white/10 transition">
-            Gunakan Token Publik Gratis
+            Gunakan Token Publik (Image Only)
           </button>
         </div>
 
@@ -190,7 +181,7 @@
               class="w-full h-12 pl-4 pr-11 rounded-xl bg-[#09090b] border border-white/15 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500 transition" />
             <button type="button" onclick="toggleApiKeyVisibility()" aria-label="Toggle API Key visibility"
               class="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white p-1">
-              <svg id="eye-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
               </svg>
@@ -221,7 +212,7 @@
             <span class="font-semibold text-sm sm:text-base tracking-tight text-white hidden xs:inline">AetherFlow</span>
           </div>
 
-          <!-- Quick Model Switcher Pill (to switch if daily credits run out) -->
+          <!-- Quick Model Switcher Pill -->
           <button type="button" onclick="openModelSwitcher()"
             class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#18181d] hover:bg-white/10 border border-white/10 text-xs font-medium text-zinc-200 transition"
             title="Ganti Model AI atau API Key">
@@ -273,21 +264,21 @@
       <div id="empty-canvas-state" class="h-[52vh] flex flex-col items-center justify-center text-center px-4 select-none">
         <div class="w-16 h-16 rounded-2xl bg-white/[0.03] border border-white/10 flex items-center justify-center mb-4 text-zinc-500">
           <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
           </svg>
         </div>
         <h2 id="canvas-mode-heading" class="text-lg font-medium text-zinc-200">Canvas Studio Kosong</h2>
         <p id="canvas-mode-desc" class="text-xs sm:text-sm text-zinc-500 max-w-md mt-1.5">
-          Tulis prompt pada kolom mengambang di bawah untuk mulai menghasilkan gambar. Semua hasil dan gambar yang diunggah akan muncul mengambang di area ini.
+          Tulis prompt pada kolom mengambang di bawah untuk mulai menghasilkan gambar atau video. Semua hasil dan gambar yang diunggah akan muncul mengambang di area ini.
         </p>
       </div>
 
-      <!-- Floating Media Grid (Green Box Area in User Concept) -->
+      <!-- Floating Media Grid -->
       <div id="floating-media-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5"></div>
     </main>
 
-    <!-- ==================== FLOATING BOTTOM PROMPT DOCK (RED CIRCLE AREA) ==================== -->
-    <div class="fixed bottom-0 inset-x-0 z-30 px-3 sm:px-6 pb-3 sm:pb-5 pt-2 pointer-events-none bg-gradient-to-t from-[#09090b] via-[#09090b]/80 to-transparent">
+    <!-- ==================== FLOATING BOTTOM PROMPT DOCK ==================== -->
+    <div class="fixed bottom-0 inset-x-0 z-30 px-3 sm:px-6 pb-3 sm:pb-5 pt-2 pointer-events-none bg-gradient-to-t from-[#09090b] via-[#09090b]/85 to-transparent">
       <div class="max-w-3xl mx-auto glass-dock rounded-3xl p-3 sm:p-4 pointer-events-auto">
 
         <!-- Attached Source Image Chip (Shown in Image-to-Video when image uploaded) -->
@@ -296,7 +287,7 @@
             <img id="i2v-thumb-preview" src="" alt="Source preview" class="w-10 h-10 rounded-lg object-cover border border-white/15 shrink-0" />
             <div class="min-w-0">
               <p class="text-xs font-medium text-zinc-200 truncate" id="i2v-file-name">gambar-referensi.png</p>
-              <p class="text-[11px] text-emerald-400">Siap dianimasikan ke video</p>
+              <p class="text-[11px] text-emerald-400">Frame pertama terkunci • Siap dianimasikan AI</p>
             </div>
           </div>
           <button type="button" onclick="removeUploadedI2VImage()" class="p-1.5 rounded-lg text-zinc-400 hover:text-rose-400 hover:bg-white/5 transition" title="Hapus gambar">
@@ -309,7 +300,7 @@
         <!-- Prompt Textarea -->
         <div class="relative">
           <textarea id="prompt-input" rows="2"
-            placeholder="Deskripsikan gambar atau adegan video yang ingin kamu buat..."
+            placeholder="Deskripsikan gambar atau adegan gerakan video secara naratif..."
             class="w-full bg-transparent text-sm sm:text-base text-white placeholder-zinc-500 resize-none focus:outline-none leading-relaxed max-h-32"></textarea>
         </div>
 
@@ -333,7 +324,6 @@
 
             <!-- Settings for Mode 1: TEXT TO IMAGE -->
             <div id="settings-t2i" class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-              <!-- Image Resolution (720p / 1080p) -->
               <div class="flex items-center bg-[#09090b]/90 border border-white/10 rounded-xl px-2 h-9">
                 <span class="text-[11px] text-zinc-500 mr-1.5">Res</span>
                 <select id="t2i-resolution" class="bg-transparent text-xs font-medium text-zinc-200 focus:outline-none cursor-pointer">
@@ -342,7 +332,6 @@
                 </select>
               </div>
 
-              <!-- Image Aspect Ratio (9:16 & 16:9) -->
               <div class="flex items-center bg-[#09090b]/90 border border-white/10 rounded-xl px-2 h-9">
                 <span class="text-[11px] text-zinc-500 mr-1.5">Rasio</span>
                 <select id="t2i-aspect" class="bg-transparent text-xs font-medium text-zinc-200 focus:outline-none cursor-pointer">
@@ -351,7 +340,6 @@
                 </select>
               </div>
 
-              <!-- Batch Generate Count -->
               <div class="flex items-center bg-[#09090b]/90 border border-white/10 rounded-xl px-2 h-9">
                 <span class="text-[11px] text-zinc-500 mr-1.5">Jumlah</span>
                 <select id="t2i-count" class="bg-transparent text-xs font-medium text-zinc-200 focus:outline-none cursor-pointer">
@@ -365,7 +353,6 @@
 
             <!-- Settings for Mode 2 & 3: VIDEO (T2V & I2V) -->
             <div id="settings-video" class="hidden flex flex-wrap items-center gap-1.5 sm:gap-2">
-              <!-- Video Resolution & FPS (720p 24/30fps, 1080p 24/30fps) -->
               <div class="flex items-center bg-[#09090b]/90 border border-white/10 rounded-xl px-2.5 h-9">
                 <span class="text-[11px] text-zinc-500 mr-1.5">Kualitas</span>
                 <select id="video-res-fps" class="bg-transparent text-xs font-medium text-zinc-200 focus:outline-none cursor-pointer">
@@ -376,12 +363,19 @@
                 </select>
               </div>
 
-              <!-- Video Aspect Ratio (9:16 & 16:9) -->
               <div class="flex items-center bg-[#09090b]/90 border border-white/10 rounded-xl px-2.5 h-9">
                 <span class="text-[11px] text-zinc-500 mr-1.5">Rasio</span>
                 <select id="video-aspect" class="bg-transparent text-xs font-medium text-zinc-200 focus:outline-none cursor-pointer">
-                  <option value="16:9" selected class="bg-[#121216]">16:9</option>
-                  <option value="9:16" class="bg-[#121216]">9:16</option>
+                  <option value="16:9" class="bg-[#121216]">16:9</option>
+                  <option value="9:16" selected class="bg-[#121216]">9:16</option>
+                </select>
+              </div>
+
+              <div class="flex items-center bg-[#09090b]/90 border border-white/10 rounded-xl px-2.5 h-9">
+                <span class="text-[11px] text-zinc-500 mr-1.5">Durasi</span>
+                <select id="video-duration" class="bg-transparent text-xs font-medium text-zinc-200 focus:outline-none cursor-pointer">
+                  <option value="5" class="bg-[#121216]">5 Detik</option>
+                  <option value="10" selected class="bg-[#121216]">10 Detik</option>
                 </select>
               </div>
             </div>
@@ -406,12 +400,11 @@
     </div>
   </section>
 
-  <!-- ==================== CENTER LIGHTBOX PREVIEW MODAL (SKETCH 2) ==================== -->
+  <!-- ==================== CENTER LIGHTBOX PREVIEW MODAL ==================== -->
   <div id="preview-modal" class="hidden fixed inset-0 z-40 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6">
-    <!-- Backdrop click area -->
     <div class="absolute inset-0" onclick="closePreviewModal()"></div>
 
-    <!-- Centered Studio Frame (Not full screen, clean proportional card) -->
+    <!-- Centered Studio Frame -->
     <div class="relative z-10 w-full max-w-2xl rounded-3xl bg-[#121216] border border-white/15 shadow-2xl overflow-visible flex flex-col">
 
       <!-- Top Modal Bar -->
@@ -427,13 +420,13 @@
         </button>
       </div>
 
-      <!-- Center Enlarged Media Stage (Green Box Area in Sketch 2) -->
+      <!-- Center Enlarged Media Stage -->
       <div class="bg-[#09090b] flex items-center justify-center p-3 sm:p-5 max-h-[58vh] overflow-hidden">
         <img id="modal-image" src="" alt="Preview" class="hidden max-h-[52vh] w-auto max-w-full rounded-2xl object-contain shadow-lg border border-white/10" />
         <video id="modal-video" controls loop playsinline class="hidden max-h-[52vh] w-auto max-w-full rounded-2xl shadow-lg border border-white/10"></video>
       </div>
 
-      <!-- Bottom Info & Split Download Button with '>' Arrow (Red Circle Area in Sketch 2) -->
+      <!-- Bottom Info & Split Download Button with '>' Arrow -->
       <div class="p-4 sm:p-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#121216] rounded-b-3xl">
         <div class="min-w-0 flex-1">
           <p id="modal-prompt-text" class="text-xs sm:text-sm text-zinc-200 line-clamp-2"></p>
@@ -442,7 +435,6 @@
 
         <!-- Split Download Control: [ Download ] [ > ] -->
         <div class="relative inline-flex items-center self-end sm:self-center shrink-0">
-          <!-- Main Download Trigger -->
           <button type="button" id="modal-download-btn" onclick="executeModalDownload()"
             class="h-10 pl-4 pr-3.5 rounded-l-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold flex items-center gap-2 transition shadow-lg shadow-emerald-600/20">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -451,14 +443,12 @@
             <span id="modal-download-label">Download (1080p)</span>
           </button>
 
-          <!-- Right '>' Chevron Selector Button -->
           <button type="button" id="modal-quality-toggle" onclick="toggleQualityPopover(event)"
             class="h-10 px-2.5 rounded-r-xl bg-emerald-700 hover:bg-emerald-600 border-l border-emerald-400/30 text-white flex items-center justify-center transition"
             title="Pilih Resolusi & FPS">
             <span class="font-mono font-bold text-sm leading-none">&gt;</span>
           </button>
 
-          <!-- Quality & FPS Dropdown Menu (Synced with Pre-Generation Settings) -->
           <div id="quality-popover" class="hidden absolute bottom-12 right-0 w-52 rounded-2xl bg-[#18181d] border border-white/15 shadow-2xl p-1.5 z-50">
             <div class="px-2.5 py-1.5 text-[11px] font-semibold text-zinc-400 border-b border-white/10">
               Pilih Resolusi & FPS
@@ -472,10 +462,6 @@
 
   <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
   <script>
-    /**
-     * Global Application State
-     * Stores selected AI engine, API keys, active generation mode, and generated/uploaded items.
-     */
     const STATE = {
       selectedProvider: null,
       apiKeys: {
@@ -483,7 +469,7 @@
         fal: localStorage.getItem('af_key_fal') || '',
         gemini: localStorage.getItem('af_key_gemini') || ''
       },
-      mode: 't2i', // 't2i' | 't2v' | 'i2v'
+      mode: 't2i',
       uploadedI2VDataUrl: null,
       uploadedI2VName: '',
       items: [],
@@ -495,30 +481,27 @@
     const PROVIDER_META = {
       pollinations: {
         name: 'Pollinations.ai',
-        placeholder: 'Masukkan API Key / Token Pollinations.ai...',
-        subtitle: 'Mendukung token gen.pollinations.ai atau gunakan token publik gratis untuk langsung mencoba.',
+        placeholder: 'Masukkan API Key Pollinations (sk_... / plln_...)',
+        subtitle: 'Untuk Image-to-Video asli gunakan API Key dari enter.pollinations.ai.',
         allowPublicDemo: true,
         dotColor: 'bg-emerald-400'
       },
       fal: {
         name: 'Fal.ai',
         placeholder: 'Masukkan Fal.ai API Key (contoh: key_xxxx...)',
-        subtitle: 'Dapatkan API Key dari dashboard fal.ai/dashboard/keys.',
+        subtitle: 'Mendukung Kling Video & Wan I2V (gerakan tangan & produk paling akurat).',
         allowPublicDemo: false,
         dotColor: 'bg-indigo-400'
       },
       gemini: {
         name: 'Gemini AI',
         placeholder: 'Masukkan Google Gemini API Key (AIzaSy...)',
-        subtitle: 'Dapatkan API Key gratis dari Google AI Studio (aistudio.google.com).',
+        subtitle: 'Mendukung Google Imagen 3 & Google Veo Video Generation.',
         allowPublicDemo: false,
         dotColor: 'bg-sky-400'
       }
     };
 
-    /**
-     * Toast Notification System (Replaces browser alert() cleanly)
-     */
     function showToast(message, type = 'info') {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
@@ -535,17 +518,42 @@
         toast.style.opacity = '0';
         toast.style.transform = 'translateY(-6px)';
         setTimeout(() => toast.remove(), 280);
-      }, 3600);
+      }, 4200);
     }
 
     /**
-     * Step 1: Select AI Provider Card on Landing Screen
+     * Smart JSON-to-Cinematic Prompt Normalizer:
+     * Video AI models (Veo, Kling, Wan) fail to animate complex JSON syntax properly.
+     * If user pastes a JSON storyboard, this extracts the sequential human motion & camera rules
+     * into clean natural language so the AI model actually animates the hands!
      */
+    function normalizeVideoPrompt(rawPrompt) {
+      const trimmed = rawPrompt.trim();
+      if (trimmed.startsWith('{') && trimmed.endsWith('}')) {
+        try {
+          const obj = JSON.parse(trimmed);
+          const parts = [];
+          if (obj.visual_style) parts.push(obj.visual_style);
+          if (obj.camera?.perspective) parts.push(obj.camera.perspective);
+          if (Array.isArray(obj.timeline)) {
+            const steps = obj.timeline.map(t => t.movement).filter(Boolean).join(' Then, ');
+            if (steps) parts.push(steps);
+          }
+          if (obj.human_motion?.style) parts.push(obj.human_motion.style);
+          parts.push('Keep the exact product identity, texture, pins, and background completely unchanged. Smooth natural human movement, photorealistic.');
+          return parts.join(' ');
+        } catch (e) {
+          // If malformed JSON, strip braces/quotes to make it readable text
+          return trimmed.replace(/[{}"[\]]/g, ' ').replace(/\s+/g, ' ').trim();
+        }
+      }
+      return trimmed;
+    }
+
     function selectProvider(providerId) {
       STATE.selectedProvider = providerId;
       const meta = PROVIDER_META[providerId];
 
-      // Update card visual highlights
       document.querySelectorAll('.provider-card').forEach(card => {
         const isSelected = card.dataset.provider === providerId;
         card.classList.toggle('border-indigo-500', isSelected);
@@ -555,27 +563,21 @@
         if (check) check.style.opacity = isSelected ? '1' : '0';
       });
 
-      // Reveal API Key form tailored to selected model
       const panel = document.getElementById('api-key-panel');
-      const titleEl = document.getElementById('api-panel-title');
-      const subEl = document.getElementById('api-panel-subtitle');
+      document.getElementById('api-panel-title').textContent = `Konfigurasi API Key — ${meta.name}`;
+      document.getElementById('api-panel-subtitle').textContent = meta.subtitle;
       const inputEl = document.getElementById('api-key-input');
-      const demoBtn = document.getElementById('quick-demo-key-btn');
-
-      titleEl.textContent = `Konfigurasi API Key — ${meta.name}`;
-      subEl.textContent = meta.subtitle;
       inputEl.placeholder = meta.placeholder;
       inputEl.value = STATE.apiKeys[providerId] || '';
-      demoBtn.classList.toggle('hidden', !meta.allowPublicDemo);
+      document.getElementById('quick-demo-key-btn').classList.toggle('hidden', !meta.allowPublicDemo);
 
       panel.classList.remove('hidden');
       inputEl.focus();
     }
 
     function fillDemoKey() {
-      const inputEl = document.getElementById('api-key-input');
-      inputEl.value = 'pollinations-public-free-tier';
-      showToast('Token publik Pollinations.ai diisi. Klik Konfirmasi untuk masuk.', 'info');
+      document.getElementById('api-key-input').value = 'pollinations-public-free-tier';
+      showToast('Token publik Pollinations diisi. Klik Konfirmasi untuk masuk.', 'info');
     }
 
     function toggleApiKeyVisibility() {
@@ -583,16 +585,10 @@
       input.type = input.type === 'password' ? 'text' : 'password';
     }
 
-    /**
-     * Validate and Confirm API Key before entering Studio
-     */
     async function confirmApiKey(event) {
       event.preventDefault();
       const provider = STATE.selectedProvider;
-      if (!provider) {
-        showToast('Silakan pilih salah satu model AI terlebih dahulu.', 'error');
-        return;
-      }
+      if (!provider) return;
 
       const rawKey = document.getElementById('api-key-input').value.trim();
       if (rawKey.length < 4) {
@@ -607,21 +603,16 @@
 
       try {
         if (provider === 'gemini') {
-          // Verify key against Google Generative Language Models endpoint
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(rawKey)}`);
-          if (!res.ok) {
-            throw new Error('API Key Gemini tidak valid atau kuota bermasalah.');
-          }
+          if (!res.ok) throw new Error('API Key Gemini tidak valid atau kuota bermasalah.');
         } else if (provider === 'fal') {
           if (!rawKey.includes(':') && rawKey.length < 12) {
             throw new Error('Format API Key Fal.ai tidak valid.');
           }
         }
 
-        // Save key & transition to Studio
         STATE.apiKeys[provider] = rawKey;
         localStorage.setItem(`af_key_${provider}`, rawKey);
-
         enterStudioWorkspace();
         showToast(`Terhubung ke ${PROVIDER_META[provider].name}!`, 'success');
       } catch (err) {
@@ -632,9 +623,6 @@
       }
     }
 
-    /**
-     * Transition from Auth Gate to Main Studio Workspace
-     */
     function enterStudioWorkspace() {
       const provider = STATE.selectedProvider;
       const meta = PROVIDER_META[provider];
@@ -646,32 +634,19 @@
 
       document.getElementById('active-provider-label').textContent = meta.name;
       document.getElementById('active-provider-dot').className = `w-2 h-2 rounded-full ${meta.dotColor}`;
-
       switchMode(STATE.mode);
     }
 
-    /**
-     * Switch back to Model Selector if daily credit on current provider runs out
-     */
     function openModelSwitcher() {
       document.getElementById('studio-screen').classList.add('hidden');
       document.getElementById('studio-screen').classList.remove('flex');
       document.getElementById('auth-screen').classList.remove('hidden');
-      if (STATE.selectedProvider) {
-        selectProvider(STATE.selectedProvider);
-      }
+      if (STATE.selectedProvider) selectProvider(STATE.selectedProvider);
     }
 
-    /**
-     * Switch between 3 AI Generator Features:
-     * 1. 't2i' (Text to Image)
-     * 2. 't2v' (Text to Video)
-     * 3. 'i2v' (Image to Video)
-     */
     function switchMode(newMode) {
       STATE.mode = newMode;
 
-      // Highlight active tab
       document.querySelectorAll('.mode-tab').forEach(tab => {
         const active = tab.dataset.mode === newMode;
         tab.classList.toggle('bg-indigo-600', active);
@@ -694,37 +669,31 @@
         settingsVideo.classList.add('hidden');
         i2vUploadWrapper.classList.add('hidden');
         i2vPreviewBar.classList.add('hidden');
-        promptInput.placeholder = 'Tempel prompt gambar di sini (contoh: Cyberpunk street in Jakarta at night, neon reflections, 8k)...';
+        promptInput.placeholder = 'Tempel prompt gambar di sini...';
         genBtnText.textContent = 'Generate Gambar';
         heading.textContent = 'Text to Image Studio';
-        desc.textContent = 'Atur resolusi (720p/1080p), rasio (9:16 atau 16:9), dan jumlah gambar di pojok kiri bawah, lalu tekan Generate.';
+        desc.textContent = 'Atur resolusi (720p/1080p), rasio (9:16 atau 16:9), dan jumlah gambar di pojok kiri bawah.';
       } else if (newMode === 't2v') {
         settingsT2I.classList.add('hidden');
         settingsVideo.classList.remove('hidden');
         i2vUploadWrapper.classList.add('hidden');
         i2vPreviewBar.classList.add('hidden');
-        promptInput.placeholder = 'Tempel prompt video di sini (contoh: Drone shot flying over misty emerald mountains at sunrise, cinematic)...';
+        promptInput.placeholder = 'Deskripsikan adegan video secara naratif...';
         genBtnText.textContent = 'Generate Video';
         heading.textContent = 'Text to Video Studio';
-        desc.textContent = 'Pilih resolusi & FPS (720p/1080p • 24/30fps) serta rasio aspek di pojok kiri bawah untuk membuat video dari teks.';
+        desc.textContent = 'Pilih resolusi & FPS, rasio aspek, dan durasi di pojok kiri bawah untuk membuat video AI.';
       } else if (newMode === 'i2v') {
         settingsT2I.classList.add('hidden');
         settingsVideo.classList.remove('hidden');
         i2vUploadWrapper.classList.remove('hidden');
-        if (STATE.uploadedI2VDataUrl) {
-          i2vPreviewBar.classList.remove('hidden');
-        }
-        promptInput.placeholder = 'Jelaskan gerakan kamera/animasi untuk gambar yang kamu upload...';
+        if (STATE.uploadedI2VDataUrl) i2vPreviewBar.classList.remove('hidden');
+        promptInput.placeholder = 'Jelaskan gerakan tangan & kamera secara berurutan (atau tempel prompt)...';
         genBtnText.textContent = 'Animate Video';
         heading.textContent = 'Image to Video Studio';
-        desc.textContent = 'Klik tombol + di pojok kiri bawah untuk upload gambar, atur resolusi & FPS, lalu hasilkan video animasinya.';
+        desc.textContent = 'Klik tombol + di pojok kiri bawah untuk upload gambar produk, tulis gerakan yang diinginkan, lalu klik Animate Video.';
       }
     }
 
-    /**
-     * Handle '+' Image Upload in Image-to-Video Mode
-     * Also adds the uploaded image into the floating canvas library as requested!
-     */
     function handleI2VFileUpload(event) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
@@ -740,12 +709,10 @@
         STATE.uploadedI2VDataUrl = dataUrl;
         STATE.uploadedI2VName = file.name;
 
-        // Show preview chip inside bottom prompt dock
         document.getElementById('i2v-thumb-preview').src = dataUrl;
         document.getElementById('i2v-file-name').textContent = file.name;
         document.getElementById('i2v-preview-bar').classList.remove('hidden');
 
-        // Also float the uploaded image onto the canvas library (Green Box Area)
         const aspect = document.getElementById('video-aspect').value;
         addMediaItem({
           id: 'upl_' + Date.now(),
@@ -772,9 +739,6 @@
       document.getElementById('i2v-preview-bar').classList.add('hidden');
     }
 
-    /**
-     * Calculate exact pixel dimensions from Resolution ('720p'|'1080p') & Aspect ('16:9'|'9:16')
-     */
     function getDimensions(resolution, aspect) {
       if (resolution === '1080p') {
         return aspect === '9:16' ? { width: 1080, height: 1920 } : { width: 1920, height: 1080 };
@@ -782,14 +746,11 @@
       return aspect === '9:16' ? { width: 720, height: 1280 } : { width: 1280, height: 720 };
     }
 
-    /**
-     * Master Generation Handler (Dispatches to T2I, T2V, or I2V)
-     */
     async function handleGenerate() {
       if (STATE.isGenerating) return;
 
-      const prompt = document.getElementById('prompt-input').value.trim();
-      if (!prompt && STATE.mode !== 'i2v') {
+      const rawPrompt = document.getElementById('prompt-input').value.trim();
+      if (!rawPrompt && STATE.mode !== 'i2v') {
         showToast('Masukkan prompt terlebih dahulu sebelum generate.', 'error');
         document.getElementById('prompt-input').focus();
         return;
@@ -800,7 +761,7 @@
         return;
       }
 
-      setGeneratingUI(true);
+      setGeneratingUI(true, 'Memproses...');
 
       try {
         if (STATE.mode === 't2i') {
@@ -813,13 +774,13 @@
 
           for (let i = 0; i < count; i++) {
             const seed = Math.floor(Math.random() * 999999) + i;
-            const imgUrl = await generateImageFromProvider(prompt, dims.width, dims.height, seed);
+            const imgUrl = await generateImageFromProvider(rawPrompt, dims.width, dims.height, seed);
             addMediaItem({
               id: 'img_' + Date.now() + '_' + i,
               type: 'image',
               sourceType: 'generated',
               url: imgUrl,
-              prompt: prompt,
+              prompt: rawPrompt,
               provider: PROVIDER_META[STATE.selectedProvider].name,
               mode: 't2i',
               resolution: resolution,
@@ -831,20 +792,23 @@
 
         } else {
           // Video Generation (T2V or I2V)
-          const resFps = document.getElementById('video-res-fps').value; // e.g. '720p-30'
+          const resFps = document.getElementById('video-res-fps').value;
           const [resolution, fpsStr] = resFps.split('-');
           const fps = parseInt(fpsStr, 10);
           const aspect = document.getElementById('video-aspect').value;
+          const duration = parseInt(document.getElementById('video-duration').value, 10) || 10;
           const dims = getDimensions(resolution, aspect);
-          const effectivePrompt = prompt || 'Smooth cinematic camera motion, subtle lighting shift';
 
-          showToast(`Merender video ${resolution} ${fps}fps (${aspect})...`, 'info');
+          const cleanPrompt = normalizeVideoPrompt(
+            rawPrompt || 'A second human hand enters naturally from the bottom edge and gently touches and brushes the textured fabric surface of the product while the top hand holds it steady.'
+          );
 
-          const videoUrl = await generateVideoFromProvider({
-            prompt: effectivePrompt,
-            width: dims.width,
-            height: dims.height,
-            fps: fps,
+          showToast(`Mengirim ke AI Video (${PROVIDER_META[STATE.selectedProvider].name})...`, 'info');
+
+          const videoUrl = await generateRealAIVideo({
+            prompt: cleanPrompt,
+            aspect: aspect,
+            duration: duration,
             sourceImage: STATE.mode === 'i2v' ? STATE.uploadedI2VDataUrl : null
           });
 
@@ -853,7 +817,7 @@
             type: 'video',
             sourceType: 'generated',
             url: videoUrl,
-            prompt: effectivePrompt,
+            prompt: cleanPrompt,
             provider: PROVIDER_META[STATE.selectedProvider].name,
             mode: STATE.mode,
             resolution: resolution,
@@ -861,29 +825,32 @@
             aspect: aspect
           });
 
-          showToast('Video berhasil dirender!', 'success');
+          showToast('Video AI berhasil dirender!', 'success');
         }
       } catch (err) {
         console.error(err);
-        showToast(err.message || 'Terjadi kendala saat generate. Coba ganti model AI di atas.', 'error');
+        showToast(err.message || 'Gagal generate media. Coba ganti model AI di atas.', 'error');
       } finally {
         setGeneratingUI(false);
       }
     }
 
-    function setGeneratingUI(loading) {
+    function setGeneratingUI(loading, labelText = 'Generate') {
       STATE.isGenerating = loading;
       const btn = document.getElementById('generate-btn');
       const icon = document.getElementById('generate-icon');
       const spinner = document.getElementById('generate-spinner');
+      const textEl = document.getElementById('generate-btn-text');
       btn.disabled = loading;
       icon.classList.toggle('hidden', loading);
       spinner.classList.toggle('hidden', !loading);
+      if (loading) {
+        textEl.textContent = labelText;
+      } else {
+        switchMode(STATE.mode);
+      }
     }
 
-    /**
-     * AI Image Generation Adapter across Pollinations.ai, Fal.ai, and Gemini AI
-     */
     async function generateImageFromProvider(prompt, width, height, seed) {
       const provider = STATE.selectedProvider;
       const apiKey = STATE.apiKeys[provider];
@@ -915,39 +882,28 @@
             num_images: 1
           })
         });
-        if (!res.ok) {
-          throw new Error('Fal.ai API Error: Periksa saldo kredit atau API Key Fal.ai kamu.');
-        }
+        if (!res.ok) throw new Error('Fal.ai API Error: Periksa saldo kredit atau API Key Fal.ai kamu.');
         const data = await res.json();
-        if (data.images && data.images[0] && data.images[0].url) {
-          return data.images[0].url;
-        }
+        if (data.images?.[0]?.url) return data.images[0].url;
         throw new Error('Respons gambar dari Fal.ai tidak ditemukan.');
       }
 
       if (provider === 'gemini') {
-        // Attempt Imagen 3 endpoint on Google Generative Language API
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${encodeURIComponent(apiKey)}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             instances: [{ prompt }],
-            parameters: {
-              sampleCount: 1,
-              aspectRatio: width > height ? '16:9' : '9:16'
-            }
+            parameters: { sampleCount: 1, aspectRatio: width > height ? '16:9' : '9:16' }
           })
         });
 
         if (res.ok) {
           const data = await res.json();
           const b64 = data?.predictions?.[0]?.bytesBase64Encoded;
-          if (b64) {
-            return `data:image/png;base64,${b64}`;
-          }
+          if (b64) return `data:image/png;base64,${b64}`;
         }
 
-        // Fallback to Gemini 2.0 Flash Image Generation if Imagen 3 billing isn't enabled on free tier
         const flashRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp-image-generation:generateContent?key=${encodeURIComponent(apiKey)}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -957,37 +913,37 @@
           })
         });
 
-        if (!flashRes.ok) {
-          throw new Error('Kuota Gemini AI habis atau model gambar belum aktif pada API Key ini.');
-        }
-
+        if (!flashRes.ok) throw new Error('Kuota Gemini AI habis atau model gambar belum aktif.');
         const flashData = await flashRes.json();
-        const parts = flashData?.candidates?.[0]?.content?.parts || [];
-        const imgPart = parts.find(p => p.inlineData && p.inlineData.data);
-        if (imgPart) {
-          return `data:${imgPart.inlineData.mimeType || 'image/png'};base64,${imgPart.inlineData.data}`;
-        }
-        throw new Error('Gemini tidak mengembalikan data gambar. Coba ganti prompt atau model.');
+        const imgPart = (flashData?.candidates?.[0]?.content?.parts || []).find(p => p.inlineData?.data);
+        if (imgPart) return `data:${imgPart.inlineData.mimeType || 'image/png'};base64,${imgPart.inlineData.data}`;
+        throw new Error('Gemini tidak mengembalikan data gambar.');
       }
     }
 
     /**
-     * AI Video Generation Adapter (Text-to-Video & Image-to-Video)
-     * Uses native provider API where supported and smoothly synthesizes real playable
-     * high-FPS HTML5 video blobs at the exact chosen resolution & FPS.
+     * REAL AI VIDEO GENERATION ADAPTER (No Fake Static Zoom!)
+     * Connects directly to:
+     * 1. Fal.ai -> Kling Video v2.1 I2V / Wan 2.1 I2V (supports 5s & 10s true hand motion)
+     * 2. Gemini AI -> Google Veo 2 / Veo 3 Long-Running Video API
+     * 3. Pollinations.ai -> Seedance / Wan Video Endpoint (requires Pollinations API key)
      */
-    async function generateVideoFromProvider({ prompt, width, height, fps, sourceImage }) {
+    async function generateRealAIVideo({ prompt, aspect, duration, sourceImage }) {
       const provider = STATE.selectedProvider;
       const apiKey = STATE.apiKeys[provider];
 
-      // 1. Try direct Fal.ai Video API if Fal is active
+      // ==================== 1. FAL.AI (KLING & WAN) ====================
       if (provider === 'fal') {
-        const endpoint = sourceImage ? 'https://fal.run/fal-ai/wan-i2v' : 'https://fal.run/fal-ai/wan-t2v';
-        const payload = sourceImage
-          ? { prompt, image_url: sourceImage, aspect_ratio: width > height ? '16:9' : '9:16' }
-          : { prompt, aspect_ratio: width > height ? '16:9' : '9:16' };
+        setGeneratingUI(true, 'Merender Fal.ai...');
+        const primaryEndpoint = sourceImage
+          ? 'https://fal.run/fal-ai/kling-video/v2.1/standard/image-to-video'
+          : 'https://fal.run/fal-ai/kling-video/v2.1/standard/text-to-video';
 
-        const res = await fetch(endpoint, {
+        const payload = sourceImage
+          ? { prompt, image_url: sourceImage, duration: String(duration), aspect_ratio: aspect }
+          : { prompt, duration: String(duration), aspect_ratio: aspect };
+
+        let res = await fetch(primaryEndpoint, {
           method: 'POST',
           headers: {
             'Authorization': `Key ${apiKey}`,
@@ -996,106 +952,130 @@
           body: JSON.stringify(payload)
         });
 
+        // Fallback to Wan I2V/T2V if Kling endpoint is unavailable on user's plan
         if (!res.ok) {
-          throw new Error('Fal.ai Video gagal (kredit habis atau endpoint antri). Coba switch ke Pollinations.ai!');
+          const fallbackEndpoint = sourceImage ? 'https://fal.run/fal-ai/wan-i2v' : 'https://fal.run/fal-ai/wan-t2v';
+          res = await fetch(fallbackEndpoint, {
+            method: 'POST',
+            headers: {
+              'Authorization': `Key ${apiKey}`,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(sourceImage ? { prompt, image_url: sourceImage, aspect_ratio: aspect } : { prompt, aspect_ratio: aspect })
+          });
         }
+
+        if (!res.ok) {
+          const errText = await res.text();
+          throw new Error(`Fal.ai Video gagal (${res.status}): Pastikan saldo Fal.ai cukup. ${errText.slice(0, 80)}`);
+        }
+
         const data = await res.json();
-        if (data?.video?.url) {
-          return data.video.url;
+        if (data?.video?.url) return data.video.url;
+        throw new Error('Fal.ai selesai memproses tetapi URL video tidak ditemukan.');
+      }
+
+      // ==================== 2. GEMINI AI (GOOGLE VEO) ====================
+      if (provider === 'gemini') {
+        setGeneratingUI(true, 'Mengirim ke Veo...');
+        const instance = { prompt };
+        if (sourceImage) {
+          const match = sourceImage.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
+          if (match) {
+            instance.image = {
+              mimeType: match[1],
+              bytesBase64Encoded: match[2]
+            };
+          }
         }
+
+        // Try Veo 2.0 / Veo 3.0 endpoint on Gemini API
+        const veoModels = ['veo-2.0-generate-001', 'veo-3.0-generate-preview'];
+        let operationName = null;
+        let lastErrorMsg = '';
+
+        for (const modelName of veoModels) {
+          const startRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelName}:predictLongRunning?key=${encodeURIComponent(apiKey)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              instances: [instance],
+              parameters: {
+                aspectRatio: aspect,
+                durationSeconds: duration === 10 ? 8 : 5
+              }
+            })
+          });
+
+          if (startRes.ok) {
+            const opData = await startRes.json();
+            operationName = opData.name;
+            break;
+          } else {
+            const errJson = await startRes.json().catch(() => ({}));
+            lastErrorMsg = errJson?.error?.message || `HTTP ${startRes.status}`;
+          }
+        }
+
+        if (!operationName) {
+          throw new Error(`Google Veo tidak tersedia di API Key Gemini ini (${lastErrorMsg}). Silakan ganti ke Fal.ai di menu kiri atas.`);
+        }
+
+        // Poll Veo operation until video is ready
+        for (let attempt = 1; attempt <= 45; attempt++) {
+          setGeneratingUI(true, `Veo Render (${attempt * 4}s)...`);
+          await new Promise(r => setTimeout(r, 4000));
+
+          const pollRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/${operationName}?key=${encodeURIComponent(apiKey)}`);
+          if (!pollRes.ok) continue;
+
+          const pollData = await pollRes.json();
+          if (pollData.done) {
+            if (pollData.error) {
+              throw new Error(`Veo Error: ${pollData.error.message}`);
+            }
+            const samples = pollData?.response?.generateVideoResponse?.generatedSamples || [];
+            const videoUri = samples[0]?.video?.uri;
+            if (videoUri) {
+              const sep = videoUri.includes('?') ? '&' : '?';
+              const vidFetch = await fetch(`${videoUri}${sep}key=${encodeURIComponent(apiKey)}`);
+              const vidBlob = await vidFetch.blob();
+              return URL.createObjectURL(vidBlob);
+            }
+            throw new Error('Veo selesai merender tetapi file video tidak ditemukan.');
+          }
+        }
+        throw new Error('Waktu tunggu render Google Veo habis (timeout).');
       }
 
-      // 2. For Pollinations.ai / Gemini AI: Generate/Use base keyframe & render smooth 24/30fps kinetic video
-      let baseFrameUrl = sourceImage;
-      if (!baseFrameUrl) {
-        baseFrameUrl = await generateImageFromProvider(prompt, width, height, Math.floor(Math.random() * 999999));
+      // ==================== 3. POLLINATIONS.AI VIDEO ====================
+      if (provider === 'pollinations') {
+        if (!apiKey || apiKey === 'pollinations-public-free-tier') {
+          throw new Error('Token publik gratis Pollinations hanya mendukung Text-to-Image. Untuk Image-to-Video asli, masukkan API Key Pollinations atau pindah ke Fal.ai / Gemini Veo.');
+        }
+
+        setGeneratingUI(true, 'Pollinations Video...');
+        const encodedPrompt = encodeURIComponent(prompt);
+        const queryParams = new URLSearchParams({
+          model: 'seedance',
+          aspectRatio: aspect,
+          duration: String(duration)
+        });
+
+        const res = await fetch(`https://gen.pollinations.ai/image/${encodedPrompt}?${queryParams.toString()}`, {
+          headers: {
+            'Authorization': `Bearer ${apiKey}`
+          }
+        });
+
+        if (!res.ok) {
+          throw new Error('Pollinations Video gagal atau saldo Pollen tidak mencukupi. Coba ganti ke Fal.ai atau Gemini AI.');
+        }
+        const blob = await res.blob();
+        return URL.createObjectURL(blob);
       }
-
-      return await synthesizeCinematicVideoBlob(baseFrameUrl, width, height, fps);
     }
 
-    /**
-     * Synthesizes a real downloadable HTML5 WebM/MP4 video with smooth camera push-in,
-     * subtle parallax drift, and film grain at the exact selected resolution & FPS.
-     */
-    function synthesizeCinematicVideoBlob(imageSrc, targetWidth, targetHeight, fps) {
-      return new Promise((resolve, reject) => {
-        const img = new Image();
-        img.crossOrigin = 'anonymous';
-        img.onload = () => {
-          // Scale render canvas cleanly so mobile Android GPUs encode fast without lag
-          const scaleFactor = targetWidth > 1280 ? 0.75 : 1;
-          const canvas = document.createElement('canvas');
-          canvas.width = Math.round(targetWidth * scaleFactor);
-          canvas.height = Math.round(targetHeight * scaleFactor);
-          const ctx = canvas.getContext('2d');
-
-          const stream = canvas.captureStream(fps);
-          const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
-            ? 'video/webm;codecs=vp9'
-            : (MediaRecorder.isTypeSupported('video/webm') ? 'video/webm' : '');
-
-          const recorder = mimeType ? new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 4500000 }) : new MediaRecorder(stream);
-          const chunks = [];
-
-          recorder.ondataavailable = e => {
-            if (e.data && e.data.size > 0) chunks.push(e.data);
-          };
-          recorder.onstop = () => {
-            const blob = new Blob(chunks, { type: mimeType || 'video/webm' });
-            resolve(URL.createObjectURL(blob));
-          };
-          recorder.onerror = err => reject(err);
-
-          const durationSec = 3.5;
-          const totalFrames = Math.round(durationSec * fps);
-          let frame = 0;
-
-          recorder.start();
-
-          const interval = setInterval(() => {
-            const progress = frame / totalFrames;
-            // Smooth ease-in-out zoom & subtle camera pan
-            const ease = progress < 0.5 ? 2 * progress * progress : 1 - Math.pow(-2 * progress + 2, 2) / 2;
-            const zoom = 1.0 + ease * 0.12;
-            const panX = Math.sin(progress * Math.PI) * (canvas.width * 0.025);
-            const panY = ease * (canvas.height * 0.015);
-
-            ctx.fillStyle = '#09090b';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            // Cover-fit image inside target aspect ratio
-            const imgAspect = img.width / img.height;
-            const canvasAspect = canvas.width / canvas.height;
-            let drawW, drawH;
-            if (imgAspect > canvasAspect) {
-              drawH = canvas.height * zoom;
-              drawW = drawH * imgAspect;
-            } else {
-              drawW = canvas.width * zoom;
-              drawH = drawW / imgAspect;
-            }
-
-            const offsetX = (canvas.width - drawW) / 2 - panX;
-            const offsetY = (canvas.height - drawH) / 2 - panY;
-
-            ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
-
-            frame++;
-            if (frame >= totalFrames) {
-              clearInterval(interval);
-              recorder.stop();
-            }
-          }, 1000 / fps);
-        };
-        img.onerror = () => reject(new Error('Gagal memproses frame gambar untuk video.'));
-        img.src = imageSrc;
-      });
-    }
-
-    /**
-     * Add Generated / Uploaded Media Card into the Floating Canvas Grid
-     */
     function addMediaItem(item) {
       STATE.items.unshift(item);
       renderFloatingGrid();
@@ -1158,9 +1138,6 @@
       showToast('Canvas berhasil dibersihkan.', 'info');
     }
 
-    /**
-     * Step 3: Enlarged Center Preview Modal (Sketch 2)
-     */
     function openPreviewModal(itemId) {
       const item = STATE.items.find(x => x.id === itemId);
       if (!item) return;
@@ -1193,9 +1170,7 @@
         modalImg.src = item.url;
       }
 
-      // Build quality/FPS options synced with pre-generation settings
       buildQualityDropdownOptions(item);
-
       document.getElementById('quality-popover').classList.add('hidden');
       modal.classList.remove('hidden');
     }
@@ -1209,9 +1184,6 @@
       STATE.activeModalItem = null;
     }
 
-    /**
-     * Populate '>' Quality & FPS Dropdown synced with settings chosen before generation
-     */
     function buildQualityDropdownOptions(item) {
       const listEl = document.getElementById('quality-options-list');
       let options = [];
@@ -1249,8 +1221,7 @@
 
     function toggleQualityPopover(event) {
       event.stopPropagation();
-      const popover = document.getElementById('quality-popover');
-      popover.classList.toggle('hidden');
+      document.getElementById('quality-popover').classList.toggle('hidden');
     }
 
     function selectExportPreset(presetId) {
@@ -1276,9 +1247,6 @@
       }
     }
 
-    /**
-     * Download Media File at exact chosen Resolution & FPS
-     */
     async function executeModalDownload() {
       const item = STATE.activeModalItem;
       const preset = STATE.selectedExportPreset;
@@ -1288,7 +1256,6 @@
 
       try {
         if (item.type === 'image') {
-          // Scale image cleanly to exact selected 720p or 1080p dimensions
           const dims = getDimensions(preset.res, item.aspect);
           const img = new Image();
           img.crossOrigin = 'anonymous';
@@ -1305,13 +1272,11 @@
             }, 'image/png');
           };
           img.onerror = () => {
-            // Direct fallback download if CORS blocks canvas read
             triggerUrlDownload(item.url, `AetherFlow_${preset.res}_${timestamp}.png`);
           };
           img.src = item.url;
         } else {
-          // Video download
-          triggerUrlDownload(item.url, `AetherFlow_${preset.res}_${preset.fps}fps_${timestamp}.webm`);
+          triggerUrlDownload(item.url, `AetherFlow_${preset.res}_${preset.fps}fps_${timestamp}.mp4`);
           showToast(`Video ${preset.res} ${preset.fps}fps berhasil diunduh!`, 'success');
         }
       } catch (err) {
@@ -1340,7 +1305,6 @@
       }[m]));
     }
 
-    // Close quality popover when clicking outside
     document.addEventListener('click', (e) => {
       const popover = document.getElementById('quality-popover');
       const toggle = document.getElementById('modal-quality-toggle');
