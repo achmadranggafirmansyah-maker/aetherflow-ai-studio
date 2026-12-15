@@ -79,7 +79,7 @@
 
   <!-- ==================== STEP 1: MODEL SELECTION & API KEY GATE ==================== -->
   <section id="auth-screen" class="min-h-[100dvh] w-full canvas-grid flex flex-col items-center justify-center px-4 py-8">
-    <div class="w-full max-w-3xl">
+    <div class="w-full max-w-5xl">
       <!-- Brand Header -->
       <div class="text-center mb-7">
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-indigo-300 mb-3.5">
@@ -89,13 +89,13 @@
         <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">
           Aether<span class="text-indigo-400">Flow</span> Studio
         </h1>
-        <p class="text-sm sm:text-base text-zinc-400 mt-2 max-w-lg mx-auto">
-          Pilih salah satu dari 3 model AI di bawah. Jika kredit harian satu model habis, kamu bisa langsung berpindah ke model lain kapan saja.
+        <p class="text-sm sm:text-base text-zinc-400 mt-2 max-w-xl mx-auto">
+          Pilih salah satu dari 4 model AI di bawah. Jika kredit harian satu model habis, kamu bisa langsung berpindah ke model lain kapan saja.
         </p>
       </div>
 
-      <!-- 3 AI Model Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 mb-5" id="provider-cards">
+      <!-- 4 AI Model Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 mb-5" id="provider-cards">
         <!-- Card 1: Pollinations.ai -->
         <button type="button" onclick="selectProvider('pollinations')" data-provider="pollinations"
           class="provider-card group text-left p-5 rounded-2xl bg-[#121216] border border-white/10 hover:border-indigo-500/60 transition-all duration-200 flex flex-col justify-between focus:outline-none cursor-pointer">
@@ -109,7 +109,7 @@
               <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">MODEL 01</span>
             </div>
             <h2 class="text-base font-semibold text-white group-hover:text-indigo-300 transition-colors">Pollinations.ai</h2>
-            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">Generate gambar cepat (Flux) & video dengan API Key Pollinations atau token publik.</p>
+            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">Generate gambar cepat (Flux) & video dengan API Key Pollinations atau mode gratis.</p>
           </div>
           <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-xs text-zinc-400">
             <span>Image & Video</span>
@@ -130,10 +130,10 @@
               <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">MODEL 02</span>
             </div>
             <h2 class="text-base font-semibold text-white group-hover:text-indigo-300 transition-colors">Fal.ai</h2>
-            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">Sangat akurat untuk Image-to-Video realistis (Kling Video v2.1) & Flux Schnell.</p>
+            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">Gateway cepat untuk Kling Video v2.6 Pro & Flux Schnell langsung dari browser.</p>
           </div>
           <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-xs text-zinc-400">
-            <span>Kling & Flux</span>
+            <span>Kling v2.6 & Flux</span>
             <span class="check-indicator text-indigo-400 font-semibold opacity-0 transition-opacity">Terpilih ✓</span>
           </div>
         </button>
@@ -151,10 +151,31 @@
               <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-sky-500/10 text-sky-300 border border-sky-500/20">MODEL 03</span>
             </div>
             <h2 class="text-base font-semibold text-white group-hover:text-indigo-300 transition-colors">Gemini AI</h2>
-            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">Google AI / Cloud dengan Imagen 3 & Video Generation (butuh API Key Paid Tier).</p>
+            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">Google AI / Cloud dengan Imagen 3 & Video Generation (API Key Paid Tier).</p>
           </div>
           <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-xs text-zinc-400">
             <span>Imagen & Video</span>
+            <span class="check-indicator text-indigo-400 font-semibold opacity-0 transition-opacity">Terpilih ✓</span>
+          </div>
+        </button>
+
+        <!-- Card 4: Kling AI (Official API) -->
+        <button type="button" onclick="selectProvider('kling')" data-provider="kling"
+          class="provider-card group text-left p-5 rounded-2xl bg-[#121216] border border-white/10 hover:border-indigo-500/60 transition-all duration-200 flex flex-col justify-between focus:outline-none cursor-pointer">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <div class="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z" />
+                </svg>
+              </div>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-rose-500/10 text-rose-300 border border-rose-500/20">MODEL 04</span>
+            </div>
+            <h2 class="text-base font-semibold text-white group-hover:text-indigo-300 transition-colors">Kling AI</h2>
+            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">Official Kling AI API untuk gerakan tangan realistis, konsistensi produk & Kling Image.</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-xs text-zinc-400">
+            <span>Kling Official</span>
             <span class="check-indicator text-indigo-400 font-semibold opacity-0 transition-opacity">Terpilih ✓</span>
           </div>
         </button>
@@ -474,7 +495,8 @@
       apiKeys: {
         pollinations: localStorage.getItem('af_key_pollinations') || '',
         fal: localStorage.getItem('af_key_fal') || '',
-        gemini: localStorage.getItem('af_key_gemini') || ''
+        gemini: localStorage.getItem('af_key_gemini') || '',
+        kling: localStorage.getItem('af_key_kling') || ''
       },
       mode: 't2i',
       uploadedI2VDataUrl: null,
@@ -496,7 +518,7 @@
       fal: {
         name: 'Fal.ai',
         placeholder: 'Masukkan Fal.ai API Key (contoh: key_xxxx...)',
-        subtitle: 'Mendukung Kling Video v2.1 & Flux Schnell (paling akurat untuk Image-to-Video).',
+        subtitle: 'Menjalankan Kling Video v2.6 Pro & Flux Schnell langsung tanpa hambatan CORS.',
         allowPublicDemo: false,
         dotColor: 'bg-indigo-400'
       },
@@ -506,6 +528,13 @@
         subtitle: 'Mendukung Imagen 3 & Video Generation (pastikan Billing aktif untuk fitur video).',
         allowPublicDemo: false,
         dotColor: 'bg-sky-400'
+      },
+      kling: {
+        name: 'Kling AI',
+        placeholder: 'Tempel API Key Kling AI atau AccessKey:SecretKey',
+        subtitle: 'Mendukung API Key Bearer maupun pasangan AccessKey:SecretKey dari kling.ai/dev.',
+        allowPublicDemo: false,
+        dotColor: 'bg-rose-400'
       }
     };
 
@@ -529,7 +558,7 @@
         toast.style.opacity = '0';
         toast.style.transform = 'translateY(-6px)';
         setTimeout(() => toast.remove(), 220);
-      }, 4800);
+      }, 5200);
     }
 
     // ==================== STEP 1: MODEL & API KEY SELECTION ====================
@@ -538,7 +567,6 @@
       const meta = PROVIDER_META[providerKey];
       if (!meta) return;
 
-      // Update active card visual highlight
       document.querySelectorAll('.provider-card').forEach(card => {
         if (card.dataset.provider === providerKey) {
           card.classList.add('selected');
@@ -547,7 +575,6 @@
         }
       });
 
-      // Reveal API key panel
       const panel = document.getElementById('api-key-panel');
       const titleEl = document.getElementById('api-panel-title');
       const subEl = document.getElementById('api-panel-subtitle');
@@ -600,7 +627,6 @@
         return;
       }
 
-      // Basic format validation
       if (STATE.selectedProvider === 'gemini' && !rawKey.startsWith('AIza')) {
         showToast('Format API Key Gemini biasanya diawali "AIza...". Pastikan kunci valid.', 'info');
       }
@@ -646,7 +672,6 @@
     function switchMode(newMode) {
       STATE.mode = newMode;
 
-      // Update Tab Active Styling
       document.querySelectorAll('.mode-tab').forEach(tab => {
         if (tab.dataset.mode === newMode) {
           tab.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
@@ -710,7 +735,6 @@
 
       const reader = new FileReader();
       reader.onload = function(e) {
-        // Compress/resize cleanly so API payloads never exceed limits
         const img = new Image();
         img.onload = function() {
           const maxDim = 1024;
@@ -730,7 +754,7 @@
           canvas.height = h;
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, w, h);
-          const optimizedDataUrl = canvas.toDataURL('image/jpeg', 0.9);
+          const optimizedDataUrl = canvas.toDataURL('image/jpeg', 0.92);
 
           STATE.uploadedI2VDataUrl = optimizedDataUrl;
           STATE.uploadedI2VName = file.name;
@@ -739,7 +763,6 @@
           document.getElementById('i2v-file-name').textContent = file.name;
           document.getElementById('i2v-preview-bar').classList.remove('hidden');
 
-          // Also add uploaded image as a floating card on the canvas library
           addMediaItemToCanvas({
             type: 'image',
             isUpload: true,
@@ -766,7 +789,7 @@
       document.getElementById('i2v-thumb-preview').src = '';
     }
 
-    // ==================== SMART JSON-TO-PROMPT NORMALIZER ====================
+    // ==================== SMART PROMPT & NEGATIVE PROMPT PARSER ====================
     function normalizePrompt(rawPrompt) {
       const trimmed = rawPrompt.trim();
       if (!trimmed.startsWith('{') && !trimmed.startsWith('[')) {
@@ -783,19 +806,102 @@
         }
         if (Array.isArray(parsed.timeline)) {
           parsed.timeline.forEach(step => {
-            if (step.movement) parts.push(step.movement);
+            if (step.time && step.movement) {
+              parts.push(`[${step.time}] ${step.movement}`);
+            } else if (step.movement) {
+              parts.push(step.movement);
+            }
           });
         }
         if (parsed.human_motion && parsed.human_motion.style) {
           parts.push(parsed.human_motion.style);
         }
+        if (parsed.final_quality && parsed.final_quality.overall_result) {
+          parts.push(parsed.final_quality.overall_result);
+        }
         if (parts.length > 0) {
           return parts.join(' ').replace(/\s+/g, ' ').trim();
         }
       } catch (e) {
-        // Not valid JSON, return raw text
+        // Fallback to raw text if not valid JSON
       }
       return trimmed;
+    }
+
+    function extractNegativePrompt(rawPrompt) {
+      const defaultNeg = 'blur, distort, low quality, product morphing, changing product shape, extra fingers, malformed hands, floating hands, unnatural physics, jerky motion';
+      const trimmed = rawPrompt.trim();
+      if (!trimmed.startsWith('{')) return defaultNeg;
+      try {
+        const parsed = JSON.parse(trimmed);
+        if (Array.isArray(parsed.negative_prompt) && parsed.negative_prompt.length > 0) {
+          return parsed.negative_prompt.join(', ');
+        }
+        if (typeof parsed.negative_prompt === 'string' && parsed.negative_prompt.trim()) {
+          return parsed.negative_prompt.trim();
+        }
+      } catch (e) {}
+      return defaultNeg;
+    }
+
+    // ==================== KLING AI JWT HS256 GENERATOR (WEB CRYPTO API) ====================
+    function base64UrlEncodeBytes(bytes) {
+      let binary = '';
+      for (let i = 0; i < bytes.byteLength; i++) {
+        binary += String.fromCharCode(bytes[i]);
+      }
+      return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function base64UrlEncodeString(str) {
+      const encoder = new TextEncoder();
+      return base64UrlEncodeBytes(encoder.encode(str));
+    }
+
+    async function getKlingAuthHeader(rawKey) {
+      const cleaned = rawKey.replace(/^Bearer\s+/i, '').trim();
+      // Check if user entered AccessKey:SecretKey (colon-separated or whitespace-separated)
+      let ak = '';
+      let sk = '';
+      if (cleaned.includes(':')) {
+        const idx = cleaned.indexOf(':');
+        ak = cleaned.slice(0, idx).trim();
+        sk = cleaned.slice(idx + 1).trim();
+      } else if (cleaned.includes(' ')) {
+        const parts = cleaned.split(/\s+/);
+        if (parts.length === 2) {
+          ak = parts[0].trim();
+          sk = parts[1].trim();
+        }
+      }
+
+      if (ak && sk) {
+        const now = Math.floor(Date.now() / 1000);
+        const header = { alg: 'HS256', typ: 'JWT' };
+        const payload = {
+          iss: ak,
+          exp: now + 1800,
+          nbf: now - 5
+        };
+        const encodedHeader = base64UrlEncodeString(JSON.stringify(header));
+        const encodedPayload = base64UrlEncodeString(JSON.stringify(payload));
+        const signingInput = `${encodedHeader}.${encodedPayload}`;
+
+        const encoder = new TextEncoder();
+        const cryptoKey = await crypto.subtle.importKey(
+          'raw',
+          encoder.encode(sk),
+          { name: 'HMAC', hash: 'SHA-256' },
+          false,
+          ['sign']
+        );
+        const signature = await crypto.subtle.sign('HMAC', cryptoKey, encoder.encode(signingInput));
+        const encodedSignature = base64UrlEncodeBytes(new Uint8Array(signature));
+        return `Bearer ${signingInput}.${encodedSignature}`;
+      }
+
+      // Single unified Bearer API Key from Kling AI Developer Console
+      return `Bearer ${cleaned}`;
     }
 
     // ==================== HELPER: RESOLUTION DIMENSIONS ====================
@@ -842,6 +948,7 @@
       }
 
       const cleanPrompt = normalizePrompt(rawPrompt);
+      const negativePrompt = extractNegativePrompt(rawPrompt);
       const provider = STATE.activeProvider;
       const apiKey = STATE.apiKeys[provider];
 
@@ -852,7 +959,7 @@
           const count = parseInt(document.getElementById('t2i-count').value, 10) || 1;
 
           setGeneratingUI(true, `Generating (${count})...`);
-          const urls = await generateImages(provider, apiKey, cleanPrompt, resolution, aspect, count);
+          const urls = await generateImages(provider, apiKey, cleanPrompt, negativePrompt, resolution, aspect, count);
 
           urls.forEach(url => {
             addMediaItemToCanvas({
@@ -876,7 +983,7 @@
           const sourceImage = STATE.mode === 'i2v' ? STATE.uploadedI2VDataUrl : null;
 
           setGeneratingUI(true, 'Rendering Video...');
-          const videoUrl = await generateVideo(provider, apiKey, cleanPrompt, aspect, duration, resolution, sourceImage);
+          const videoUrl = await generateVideo(provider, apiKey, cleanPrompt, negativePrompt, aspect, duration, resolution, sourceImage);
 
           addMediaItemToCanvas({
             type: 'video',
@@ -900,7 +1007,7 @@
     }
 
     // ==================== ENGINE 1: TEXT TO IMAGE ====================
-    async function generateImages(provider, apiKey, prompt, resolution, aspect, count) {
+    async function generateImages(provider, apiKey, prompt, negativePrompt, resolution, aspect, count) {
       const { width, height } = getDimensions(resolution, aspect);
       const results = [];
 
@@ -951,7 +1058,6 @@
       }
 
       if (provider === 'gemini') {
-        // Try Imagen 3 first
         const imagenRes = await fetch('https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict', {
           method: 'POST',
           headers: {
@@ -975,7 +1081,6 @@
           }
         }
 
-        // Fallback to Gemini 2.5 Flash Image if Imagen 3 is restricted on that API key
         for (let i = 0; i < count; i++) {
           const flashRes = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent', {
             method: 'POST',
@@ -1003,24 +1108,164 @@
         return results;
       }
 
+      if (provider === 'kling') {
+        const authHeader = await getKlingAuthHeader(apiKey);
+        const baseUrl = 'https://api-singapore.klingai.com';
+        let submitRes;
+        try {
+          submitRes = await fetch(`${baseUrl}/v1/images/generations`, {
+            method: 'POST',
+            headers: {
+              'Authorization': authHeader,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              model_name: 'kling-v2-1',
+              prompt,
+              negative_prompt: negativePrompt,
+              n: count,
+              aspect_ratio: aspect
+            })
+          });
+        } catch (netErr) {
+          throw new Error('Koneksi langsung ke Kling AI diblokir kebijakan CORS browser. Gunakan Fal.ai (yang sudah mendukung Kling v2.6 secara native) di menu kiri atas.');
+        }
+
+        const submitJson = await submitRes.json().catch(() => ({}));
+        if (!submitRes.ok || (submitJson.code !== undefined && submitJson.code !== 0)) {
+          throw new Error(`Kling Image Error: ${submitJson.message || submitRes.status}`);
+        }
+
+        const taskId = submitJson?.data?.task_id;
+        if (!taskId) throw new Error('Kling AI tidak mengembalikan task_id.');
+
+        for (let attempt = 0; attempt < 40; attempt++) {
+          await new Promise(r => setTimeout(r, 2500));
+          setGeneratingUI(true, `Kling Image (${(attempt + 1) * 2.5}s)...`);
+
+          const pollRes = await fetch(`${baseUrl}/v1/images/generations/${taskId}`, {
+            headers: { 'Authorization': authHeader }
+          });
+          const pollJson = await pollRes.json().catch(() => ({}));
+          const status = pollJson?.data?.task_status;
+
+          if (status === 'succeed') {
+            const imgs = pollJson?.data?.task_result?.images || [];
+            if (imgs.length > 0) return imgs.map(im => im.url);
+            throw new Error('Kling AI selesai namun daftar gambar kosong.');
+          }
+          if (status === 'failed') {
+            throw new Error(`Kling AI gagal membuat gambar: ${pollJson?.data?.task_status_msg || 'Unknown error'}`);
+          }
+        }
+        throw new Error('Waktu tunggu Kling Image habis.');
+      }
+
       throw new Error('Provider AI tidak dikenali.');
     }
 
     // ==================== ENGINE 2 & 3: TEXT-TO-VIDEO & IMAGE-TO-VIDEO ====================
-    async function generateVideo(provider, apiKey, prompt, aspect, duration, resolution, sourceImage) {
-      // 1. FAL.AI (Kling Video v2.1 Queue API with polling)
+    async function generateVideo(provider, apiKey, prompt, negativePrompt, aspect, duration, resolution, sourceImage) {
+      // 1. KLING AI OFFICIAL API (https://api-singapore.klingai.com)
+      if (provider === 'kling') {
+        const authHeader = await getKlingAuthHeader(apiKey);
+        const baseUrl = 'https://api-singapore.klingai.com';
+        const isI2V = Boolean(sourceImage);
+        const endpoint = isI2V
+          ? `${baseUrl}/v1/videos/image2video`
+          : `${baseUrl}/v1/videos/text2video`;
+
+        // Strip "data:image/...;base64," prefix as strictly required by Kling AI API docs
+        let rawBase64Image = '';
+        if (isI2V) {
+          const commaIndex = sourceImage.indexOf(',');
+          rawBase64Image = commaIndex !== -1 ? sourceImage.slice(commaIndex + 1) : sourceImage;
+        }
+
+        const payload = {
+          model_name: 'kling-v2-6',
+          prompt,
+          negative_prompt: negativePrompt,
+          mode: resolution === '1080p' ? 'pro' : 'std',
+          duration: String(duration)
+        };
+
+        if (isI2V) {
+          payload.image = rawBase64Image;
+        } else {
+          payload.aspect_ratio = aspect;
+        }
+
+        setGeneratingUI(true, 'Mengirim ke Kling AI...');
+        let submitRes;
+        try {
+          submitRes = await fetch(endpoint, {
+            method: 'POST',
+            headers: {
+              'Authorization': authHeader,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(payload)
+          });
+        } catch (netErr) {
+          throw new Error('Browser memblokir CORS langsung ke api-singapore.klingai.com. Silakan pilih Fal.ai di menu kiri atas (Fal.ai menjalankan Kling v2.6 Pro dengan dukungan browser penuh).');
+        }
+
+        const submitJson = await submitRes.json().catch(() => ({}));
+        if (!submitRes.ok || (submitJson.code !== undefined && submitJson.code !== 0)) {
+          throw new Error(`Kling Video Error (${submitJson.code || submitRes.status}): ${submitJson.message || 'Periksa API Key / saldo paket resource Kling AI.'}`);
+        }
+
+        const taskId = submitJson?.data?.task_id;
+        if (!taskId) {
+          throw new Error('Kling AI tidak mengembalikan task_id video.');
+        }
+
+        // Poll Kling task status up to 5 minutes
+        const queryEndpoint = isI2V
+          ? `${baseUrl}/v1/videos/image2video/${taskId}`
+          : `${baseUrl}/v1/videos/text2video/${taskId}`;
+
+        for (let attempt = 0; attempt < 100; attempt++) {
+          await new Promise(r => setTimeout(r, 3000));
+          setGeneratingUI(true, `Kling Render (${(attempt + 1) * 3}s)...`);
+
+          const pollRes = await fetch(queryEndpoint, {
+            headers: { 'Authorization': authHeader }
+          });
+          if (!pollRes.ok) continue;
+
+          const pollJson = await pollRes.json().catch(() => ({}));
+          const status = pollJson?.data?.task_status;
+
+          if (status === 'succeed') {
+            const videos = pollJson?.data?.task_result?.videos || [];
+            if (videos.length > 0 && videos[0].url) {
+              return videos[0].url;
+            }
+            throw new Error('Kling AI selesai namun URL video tidak ditemukan.');
+          }
+          if (status === 'failed') {
+            throw new Error(`Kling AI gagal merender video: ${pollJson?.data?.task_status_msg || 'Konten ditolak atau saldo habis'}`);
+          }
+        }
+        throw new Error('Waktu tunggu render Kling AI habis (Timeout).');
+      }
+
+      // 2. FAL.AI (Kling Video v2.6 Pro Queue API with full prompt + negative_prompt adherence)
       if (provider === 'fal') {
         const endpoint = sourceImage
-          ? 'https://queue.fal.run/fal-ai/kling-video/v2.1/standard/image-to-video'
-          : 'https://queue.fal.run/fal-ai/kling-video/v2.1/standard/text-to-video';
+          ? 'https://queue.fal.run/fal-ai/kling-video/v2.6/pro/image-to-video'
+          : 'https://queue.fal.run/fal-ai/kling-video/v2.6/pro/text-to-video';
 
         const payload = {
           prompt,
+          negative_prompt: negativePrompt,
           duration: String(duration),
           aspect_ratio: aspect
         };
         if (sourceImage) {
-          payload.image_url = sourceImage;
+          payload.start_image_url = sourceImage;
         }
 
         const submitRes = await fetch(endpoint, {
@@ -1048,10 +1293,9 @@
           throw new Error('Fal.ai tidak mengembalikan URL antrian video.');
         }
 
-        // Poll up to 4 minutes
-        for (let attempt = 0; attempt < 80; attempt++) {
+        for (let attempt = 0; attempt < 90; attempt++) {
           await new Promise(r => setTimeout(r, 3000));
-          setGeneratingUI(true, `Fal.ai Render (${(attempt + 1) * 3}s)...`);
+          setGeneratingUI(true, `Kling v2.6 Render (${(attempt + 1) * 3}s)...`);
 
           const stRes = await fetch(statusUrl, {
             headers: { 'Authorization': `Key ${apiKey}` }
@@ -1076,7 +1320,7 @@
         throw new Error('Waktu tunggu render video habis (Timeout).');
       }
 
-      // 2. GEMINI AI (Gemini Omni 1.2 Flash -> Veo Fallback)
+      // 3. GEMINI AI (Gemini Omni 1.2 Flash)
       if (provider === 'gemini') {
         setGeneratingUI(true, 'Mengirim ke Gemini Video...');
 
@@ -1133,13 +1377,13 @@
 
         const errJson = await res.json().catch(() => ({}));
         const rawMsg = errJson?.error?.message || `HTTP ${res.status}`;
-        throw new Error(`Gemini Video ditolak (${rawMsg}). Pastikan Billing aktif di Google Cloud Console atau pindah ke Fal.ai di menu kiri atas.`);
+        throw new Error(`Gemini Video ditolak (${rawMsg}). Pastikan Billing aktif di Google Cloud Console atau pindah ke Kling AI / Fal.ai di menu kiri atas.`);
       }
 
-      // 3. POLLINATIONS.AI VIDEO
+      // 4. POLLINATIONS.AI VIDEO
       if (provider === 'pollinations') {
         if (!apiKey || apiKey === 'PUBLIC_FREE_TIER') {
-          throw new Error('Mode Gratis Pollinations hanya untuk Gambar. Masukkan API Key dari enter.pollinations.ai atau pindah ke Fal.ai.');
+          throw new Error('Mode Gratis Pollinations hanya untuk Gambar. Masukkan API Key dari enter.pollinations.ai atau pindah ke Kling AI / Fal.ai.');
         }
         setGeneratingUI(true, 'Pollinations Video...');
         const encoded = encodeURIComponent(prompt);
@@ -1152,7 +1396,7 @@
           headers: { 'Authorization': `Bearer ${apiKey}` }
         });
         if (!res.ok) {
-          throw new Error(`Pollinations Video Error (${res.status}). Pastikan kredit pollen mencukupi atau ganti ke Fal.ai.`);
+          throw new Error(`Pollinations Video Error (${res.status}). Pastikan kredit pollen mencukupi atau ganti ke Kling AI / Fal.ai.`);
         }
         const blob = await res.blob();
         return URL.createObjectURL(blob);
@@ -1276,7 +1520,6 @@
         imgEl.src = item.url;
       }
 
-      // Build export presets matching the settings used before generating
       const presets = isVideo
         ? [
             { id: '720p-24fps', label: '720p • 24fps', res: '720p', fps: '24fps' },
@@ -1371,7 +1614,6 @@
       showToast(`Mengunduh ${filename}...`, 'info');
 
       try {
-        // For images, resize on canvas if user selected 720p vs 1080p
         if (item.type === 'image') {
           const img = new Image();
           img.crossOrigin = 'anonymous';
@@ -1395,12 +1637,10 @@
           return;
         }
 
-        // For video, fetch blob so cross-origin URLs download cleanly on Android Chrome
         const res = await fetch(item.url);
         const blob = await res.blob();
         triggerBrowserDownload(URL.createObjectURL(blob), filename);
       } catch (err) {
-        // Fallback direct link download
         triggerBrowserDownload(item.url, filename);
       }
     }
@@ -1415,7 +1655,6 @@
       document.body.removeChild(a);
     }
 
-    // Close quality popover when clicking outside inside modal
     document.addEventListener('click', function(e) {
       const popover = document.getElementById('quality-popover');
       const toggleBtn = document.getElementById('modal-quality-toggle');
